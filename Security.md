@@ -103,15 +103,6 @@ TOTP Sync takes security seriously. This document outlines our security measures
 
 ## 🚨 Known Vulnerabilities
 
-### Active Issues
-
-**HIGH SEVERITY:**
-- 🔴 **2FA Login Broken** - Users with 2FA enabled cannot login
-  - **Impact:** Account lockout
-  - **Workaround:** Do NOT enable 2FA in Settings
-  - **Status:** Being fixed in v0.2.0
-  - **Tracked:** [Issue #1](https://github.com/PrzemekSkw/totp-sync/issues)
-
 **MEDIUM SEVERITY:**
 - 🟡 **No Session Timeout** - JWT tokens don't auto-expire
   - **Impact:** Stolen tokens remain valid 24 hours
