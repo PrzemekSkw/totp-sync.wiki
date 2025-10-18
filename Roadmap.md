@@ -2,16 +2,13 @@
 
 Planned features and improvements for TOTP Sync.
 
-## 🚨 Critical (v0.2.0) - Next Release
 
-**Must fix before stable release:**
-
-- [ ] **Fix 2FA Login** - Currently broken, users get white screen
-- [ ] **Fix Mandatory 2FA Registration** - Complete the flow properly
-- [ ] **Comprehensive Testing** - Test all features thoroughly
-- [ ] **Security Audit** - Review encryption and authentication
-
-**Target:** Q1 2026
+## ✅ v0.2.0-beta - COMPLETED (October 2025)
+- ✅ Fix 2FA Login - Now working correctly
+- ✅ Fix Mandatory 2FA Registration - Flow completed
+- ✅ UI Improvements - Removed unused icons, added custom branding
+- ✅ Bug Fixes - Fixed white screen crashes
+**Status: Released** 🎉
 
 ---
 
