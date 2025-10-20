@@ -2,6 +2,13 @@
 
 Planned features and improvements for TOTP Sync.
 
+## ✅ v0.3.0-beta - COMPLETED (October 2025)
+- ✅ **Search functionality** - Live filtering by account name and issuer
+- ✅ Expandable search bar with smooth animations
+- ✅ Result counter - Shows "X of Y" matches
+- ✅ Empty state when no results found
+- ✅ Client-side filtering for 100+ entries
+**Status: Released** 🎉
 
 ## ✅ v0.2.0-beta - COMPLETED (October 2025)
 - ✅ Fix 2FA Login - Now working correctly
@@ -12,7 +19,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 📱 Mobile (v0.3.0)
+## 📱 Mobile (v0.4.0)
 
 **Android Application:**
 
@@ -28,7 +35,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🍎 iOS Support (v0.4.0)
+## 🍎 iOS Support (v0.5.0)
 
 **iOS Application:**
 
@@ -43,15 +50,15 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## ✨ Features (v0.5.0)
+## ✨ Features (v0.6.0)
 
 **User-Requested Features:**
 
-- [ ] **Search & Filter** - Find entries quickly
+- [x] **Search & Filter** - Find entries quickly ✅ (v0.3.0)
 - [ ] **Categories/Groups** - Organize entries
 - [ ] **Favorites** - Pin important entries to top
 - [ ] **Icons Library** - Auto-match service icons
-- [ ] **Bulk Operations** - Select multiple entries
+- [x] **Bulk Operations** - Select multiple entries ✅ (v0.3.0)
 - [ ] **Entry Notes** - Add custom notes to entries
 - [ ] **Tags** - Tag entries for organization
 - [ ] **Sort Options** - By name, date, frequency
@@ -60,7 +67,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🔐 Security Enhancements (v0.6.0)
+## 🔐 Security Enhancements (v0.7.0)
 
 **Advanced Security:**
 
@@ -77,7 +84,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🌐 Integration & API (v0.7.0)
+## 🌐 Integration & API (v0.8.0)
 
 **Third-Party Integration:**
 
@@ -93,7 +100,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🔑 Authentication Methods (v0.8.0)
+## 🔑 Authentication Methods (v0.9.0)
 
 **Alternative Login Options:**
 
@@ -128,7 +135,7 @@ OIDC_SCOPE=openid profile email
 
 ---
 
-## 🌐 Reverse Proxy & SSL (v0.8.5)
+## 🌐 Reverse Proxy & SSL (v0.9.5)
 
 **Production Deployment Support:**
 
@@ -167,7 +174,7 @@ OIDC_SCOPE=openid profile email
 
 ---
 
-## 🔢 Additional OTP Types (v0.9.0)
+## 🔢 Additional OTP Types (v1.0.0)
 
 **Beyond TOTP:**
 
@@ -201,7 +208,7 @@ OCRA: Challenge-response
 
 ---
 
-## 👥 Multi-User & Teams (v1.0.0)
+## 👥 Multi-User & Teams (v1.1.0)
 
 **Team Features:**
 
@@ -221,6 +228,7 @@ OCRA: Challenge-response
 
 **Continuous Improvements:**
 
+- [x] Dark mode support ✅
 - [ ] Drag & drop reordering
 - [ ] Customizable themes
 - [ ] Accessibility improvements (WCAG 2.1)
@@ -275,36 +283,37 @@ OCRA: Challenge-response
 
 | Version | Status | Release Date | Highlights |
 |---------|--------|--------------|------------|
-| v0.1.0-alpha | 🟡 Current | Dec 2025 | Initial release, basic TOTP |
-| v0.2.0 | 📅 Planned | Q1 2026 | Fix 2FA, stability |
-| v0.3.0 | 📅 Planned | Q2 2026 | Android app |
-| v0.4.0 | 📅 Planned | Q3 2026 | iOS app |
-| v0.5.0 | 📅 Planned | Q4 2026 | Features & UX |
-| v0.6.0 | 📅 Planned | Q1 2027 | Security enhancements |
-| v0.7.0 | 📅 Planned | Q2 2027 | API & integrations |
-| v0.8.0 | 📅 Planned | Q4 2026 | OAuth/OIDC login |
-| v0.8.5 | 📅 Planned | Q1 2027 | SSL & proxy support |
-| v0.9.0 | 📅 Planned | Q2 2027 | Steam/HOTP support |
-| v1.0.0 | 📅 Planned | Q3 2027 | Stable release |
+| v0.1.0-alpha | ✅ Released | Oct 2025 | Initial release, basic TOTP |
+| v0.2.0-beta | ✅ Released | Oct 2025 | Fix 2FA, stability |
+| v0.3.0-beta | ✅ Released | Oct 2025 | Search & filtering |
+| v0.4.0 | 📅 Planned | Q2 2026 | Android app |
+| v0.5.0 | 📅 Planned | Q3 2026 | iOS app |
+| v0.6.0 | 📅 Planned | Q4 2026 | Features & UX |
+| v0.7.0 | 📅 Planned | Q1 2027 | Security enhancements |
+| v0.8.0 | 📅 Planned | Q2 2027 | API & integrations |
+| v0.9.0 | 📅 Planned | Q4 2026 | OAuth/OIDC login |
+| v0.9.5 | 📅 Planned | Q1 2027 | SSL & proxy support |
+| v1.0.0 | 📅 Planned | Q2 2027 | Steam/HOTP support |
+| v1.1.0 | 📅 Planned | Q3 2027 | Multi-user & teams |
 
 ---
 
 ## 🎯 Development Priorities
 
-**Current Focus (Dec 2025 - Feb 2026):**
+**Current Focus (Oct 2025):**
 
-1. Fix 2FA login bug
-2. Complete registration flow
-3. Add comprehensive tests
-4. Security audit
+1. ✅ Search functionality - COMPLETED!
+2. ✅ 2FA fixes - COMPLETED!
+3. Testing on Raspberry Pi
+4. Community feedback gathering
 5. Documentation improvements
 
 **Next Up (Q1-Q2 2026):**
 
-1. Android mobile app
-2. iOS mobile app
-3. Search & filtering
-4. Categories/groups
+1. Android mobile app development
+2. iOS mobile app development
+3. Categories/groups
+4. Sorting options
 
 **Later (Q3-Q4 2026):**
 
@@ -351,7 +360,6 @@ Want to help build these features?
 - ⭐ Star the repo for updates
 - 👀 Watch releases
 - 📧 Subscribe to discussions
-- 🐦 Follow on social media (if available)
 
 ---
 
@@ -363,7 +371,7 @@ Dates are estimates and may change based on:
 - Available resources
 - Critical bug fixes
 
-Alpha/beta software - expect delays! 😊
+Beta software - expect changes! 😊
 
 ---
 
@@ -378,4 +386,4 @@ Your support helps dedicate more time to development!
 
 ---
 
-**Last Updated:** December 2025
+**Last Updated:** October 2025
