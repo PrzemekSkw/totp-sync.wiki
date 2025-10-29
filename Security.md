@@ -31,27 +31,53 @@ TOTP Sync takes security seriously. This document outlines our security measures
 - ✅ CORS protection
 
 ---
-
 ## 🔐 Encryption Details
 
 ### TOTP Secret Encryption
 
-**Algorithm:** AES-256-CBC
+**Algorithm:** AES-256-GCM (as of v0.4.0)
+
+**Previous versions (v0.3.0 and older):** AES-256-CBC (deprecated)
+
+**Current Implementation (v0.4.0+):**
+- Uses Node.js native `crypto` module
+- AES-256-GCM (Galois/Counter Mode)
+- 16-byte random IV (Initialization Vector) per secret
+- Authentication tags for integrity verification
+- Format: `iv:authTag:encryptedData` (all in hex)
 
 **Process:**
 ```
 1. User enters TOTP secret (Base32)
-2. Secret encrypted with ENCRYPTION_KEY
-3. Encrypted value stored in PostgreSQL
-4. On retrieval: decrypt → generate code
+2. Generate random 16-byte IV
+3. Encrypt with AES-256-GCM using ENCRYPTION_KEY
+4. Get authentication tag from cipher
+5. Store as: iv:authTag:encryptedData
+6. On retrieval: decrypt with IV and verify authTag → generate code
 ```
 
-**Key Storage:**
-- Encryption key stored in `.env`
+**Key Requirements:**
+- `ENCRYPTION_KEY` must be exactly 32 characters (hex format)
+- Generated with: `openssl rand -hex 16`
+- Stored in `.env` file
 - Never transmitted over network
-- Required for decryption
 
-**⚠️ Critical:** Losing `ENCRYPTION_KEY` means **permanent data loss**.
+**Why GCM over CBC:**
+- ✅ Built-in authentication (prevents tampering)
+- ✅ More secure than CBC mode
+- ✅ Industry standard for modern encryption
+- ✅ No padding oracle attacks
+
+**⚠️ Critical:** 
+- Losing `ENCRYPTION_KEY` means **permanent data loss**
+- Changing `ENCRYPTION_KEY` requires data migration
+- Secrets from v0.3.0 or older cannot be decrypted in v0.4.0+
+
+**Migration from v0.3.0:**
+If upgrading from older versions, you must:
+1. Export your entries using the old version
+2. Update to v0.4.0
+3. Re-import your entries (they will be re-encrypted with new method)
 
 ---
 
@@ -399,4 +425,4 @@ Thank you for helping keep TOTP Sync secure! 🙏
 
 **Last Updated:** December 2025
 
-**Security Contact:** skweresp@gmail.com
+**Security Contact:** totp.sync@gmail.com
