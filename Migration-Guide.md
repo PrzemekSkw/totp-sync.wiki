@@ -9,7 +9,7 @@
 </ul>
 <p>You must export and re-import your data to complete the migration.</p>
 <h2>🔄 Migration Path</h2>
-<p>Migrating from v0.3.0 or older to v0.4.0+:</p>
+<p>Migrating from v0.3.0 or older to v0.4.0+</p>
 <ul>
 <li>Time required: 5-10 minutes</li>
 <li>Difficulty: Easy</li>
@@ -202,7 +202,8 @@ docker compose up -d
 <li>Export entries</li>
 <li>Update to v0.4.0 again</li>
 </ol>
-<p>If no backup, data is lost (cannot decrypt with new code) and you must start fresh with v0.4.0. Prevention: Always export before major updates.</p>
+<p>If no backup, data is lost (cannot decrypt with new code) and you must start fresh with v0.4.0.</p>
+<p>Prevention: Always export before major updates.</p>
 <h3>Problem: 2FA codes don't match authenticator app</h3>
 <p>Cause: Time synchronization issue</p>
 <p>Solution:</p>
@@ -351,7 +352,7 @@ You must export and re-import your data to complete the migration.
 
 ## 🔄 Migration Path
 
-Migrating from v0.3.0 or older to v0.4.0+:
+Migrating from v0.3.0 or older to v0.4.0+
 
 - Time required: 5-10 minutes
 - Difficulty: Easy
@@ -431,6 +432,7 @@ echo "ENCRYPTION_KEY=$ENCRYPTION_KEY"
 ```
 
 Important notes:
+
 - `ENCRYPTION_KEY` is now hex format (not base64)
 - Must be exactly 32 characters (16 bytes in hex)
 - Old base64 keys will NOT work
@@ -593,7 +595,9 @@ docker compose up -d
 3. Export entries
 4. Update to v0.4.0 again
 
-If no backup, data is lost (cannot decrypt with new code) and you must start fresh with v0.4.0. Prevention: Always export before major updates.
+If no backup, data is lost (cannot decrypt with new code) and you must start fresh with v0.4.0.
+
+Prevention: Always export before major updates.
 
 ### Problem: 2FA codes don't match authenticator app
 
