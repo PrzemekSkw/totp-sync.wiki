@@ -1,72 +1,53 @@
-<html><head></head><body><h1 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Migration Guide</h1><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Guide for migrating from older versions of TOTP Sync to v0.4.0 and later.</p><hr style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">⚠️ Important Notice</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Version v0.4.0 introduces <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">breaking changes in encryption</b>. TOTP secrets encrypted with v0.3.0 or older cannot be decrypted in v0.4.0+ due to:</p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Migration from <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">CryptoJS</b> to <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">native Node.js crypto</b></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Change from <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">AES-256-CBC</b> to <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">AES-256-GCM</b></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Different encryption format (added IV and authentication tags)</p></li></ul><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">You must <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">export and re-import your data</b> to complete the migration.</p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">🔄 Migration Path</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Migrating from v0.3.0 or older to v0.4.0+:</p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Time required: 5-10 minutes</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Difficulty: Easy</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Data loss risk: None (if you follow steps)</p></li></ul><hr style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">📋 Migration Steps</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 1: Export Your Data (Old Version)</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Before updating, export all your TOTP entries:</p><ol start="1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Login to your current installation (v0.3.0 or older)</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Go to <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Settings</b> (⚙️ icon in top right)</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Click <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"Export Entries"</b></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Choose <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"JSON Format"</b> (recommended)</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Save the file to a safe location</p></li></ol><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><i style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Example filename: <code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">totp-export-2024-10-29.json</code></i></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 2: Backup Your Environment</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Backup your configuration before updating:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c4286295177="" class="ng-tns-c4286295177-200 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c4286295177="" class="code-block ng-tns-c4286295177-200 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQkAM"><div _ngcontent-ng-c4286295177="" class="code-block-decoration header-formatted gds-title-s ng-tns-c4286295177-200 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-200" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Bash</span><div _ngcontent-ng-c4286295177="" class="buttons ng-tns-c4286295177-200 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c4286295177="" aria-label="Kopiuj kod" mat-icon-button="" mattooltip="Kopiuj kod" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c4286295177-200 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c4286295177="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c4286295177="" class="formatted-code-block-internal-container ng-tns-c4286295177-200" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c4286295177="" class="animated-opacity ng-tns-c4286295177-200" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-200" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c4286295177="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c4286295177-200" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Backup .env file</span>
-cp .env .env.backup
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Backup database (if using PostgreSQL)</span>
-docker <span class="hljs-built_in" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">exec</span> totp-sync-db pg_dump -U totp_user totp_sync &gt; backup-pre-v0.4.0.sql
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Or backup SQLite file</span>
-docker cp totp-sync-backend:/data/totp-sync.db backup-pre-v0.4.0.db
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Store these backups in a safe location.</p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 3: Update Application</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Pull the latest version and rebuild:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c4286295177="" class="ng-tns-c4286295177-201 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c4286295177="" class="code-block ng-tns-c4286295177-201 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQkQM"><div _ngcontent-ng-c4286295177="" class="code-block-decoration header-formatted gds-title-s ng-tns-c4286295177-201 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-201" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Bash</span><div _ngcontent-ng-c4286295177="" class="buttons ng-tns-c4286295177-201 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c4286295177="" aria-label="Kopiuj kod" mat-icon-button="" mattooltip="Kopiuj kod" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c4286295177-201 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c4286295177="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c4286295177="" class="formatted-code-block-internal-container ng-tns-c4286295177-201" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c4286295177="" class="animated-opacity ng-tns-c4286295177-201" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-201" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c4286295177="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c4286295177-201" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="hljs-built_in" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">cd</span> ~/projekt/totp-sync
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Pull latest code</span>
-git pull origin main
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Stop containers</span>
-docker compose down
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Optional: Clean old data (⚠️ DELETES EVERYTHING)</span>
-docker compose down -v
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Rebuild with new version</span>
-docker compose build --no-cache
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Start updated application</span>
-docker compose up -d
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 4: Generate New Secrets</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">v0.4.0 requires different secret generation:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c4286295177="" class="ng-tns-c4286295177-202 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c4286295177="" class="code-block ng-tns-c4286295177-202 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQkgM"><div _ngcontent-ng-c4286295177="" class="code-block-decoration header-formatted gds-title-s ng-tns-c4286295177-202 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-202" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Bash</span><div _ngcontent-ng-c4286295177="" class="buttons ng-tns-c4286295177-202 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c4286295177="" aria-label="Kopiuj kod" mat-icon-button="" mattooltip="Kopiuj kod" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c4286295177-202 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c4286295177="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c4286295177="" class="formatted-code-block-internal-container ng-tns-c4286295177-202" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c4286295177="" class="animated-opacity ng-tns-c4286295177-202" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-202" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c4286295177="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c4286295177-202" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Generate JWT Secret (same as before)</span>
-JWT_SECRET=$(openssl rand -base64 32)
-<span class="hljs-built_in" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">echo</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"JWT_SECRET=<span class="hljs-variable" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">$JWT_SECRET</span>"</span>
-
-<span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Generate Encryption Key (NEW FORMAT - must be hex!)</span>
-ENCRYPTION_KEY=$(openssl rand -hex 16)
-<span class="hljs-built_in" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">echo</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"ENCRYPTION_KEY=<span class="hljs-variable" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">$ENCRYPTION_KEY</span>"</span>
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Ważne:</b></p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">ENCRYPTION_KEY</code> jest teraz w <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">formacie hex</b> (nie base64).</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Musi mieć dokładnie <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">32 znaki</b> (16 bajtów w hex).</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Stare klucze base64 <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">NIE</b> będą działać.</p></li></ul><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 5: Update .env File</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Edit your <code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">.env</code> file:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c4286295177="" class="ng-tns-c4286295177-203 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c4286295177="" class="code-block ng-tns-c4286295177-203 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQkwM"><div _ngcontent-ng-c4286295177="" class="code-block-decoration header-formatted gds-title-s ng-tns-c4286295177-203 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-203" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Bash</span><div _ngcontent-ng-c4286295177="" class="buttons ng-tns-c4286295177-203 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c4286295177="" aria-label="Kopiuj kod" mat-icon-button="" mattooltip="Kopiuj kod" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c4286295177-203 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c4286295177="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c4286295177="" class="formatted-code-block-internal-container ng-tns-c4286295177-203" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c4286295177="" class="animated-opacity ng-tns-c4286295177-203" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-203" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c4286295177="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c4286295177-203" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">nano .env
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Wymagane zmiany:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c4286295177="" class="ng-tns-c4286295177-204 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c4286295177="" class="code-block ng-tns-c4286295177-204 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQlAM"><div _ngcontent-ng-c4286295177="" class="code-block-decoration header-formatted gds-title-s ng-tns-c4286295177-204 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-204" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Fragment kodu</span><div _ngcontent-ng-c4286295177="" class="buttons ng-tns-c4286295177-204 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c4286295177="" aria-label="Kopiuj kod" mat-icon-button="" mattooltip="Kopiuj kod" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c4286295177-204 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c4286295177="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c4286295177="" class="formatted-code-block-internal-container ng-tns-c4286295177-204" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c4286295177="" class="animated-opacity ng-tns-c4286295177-204" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-204" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c4286295177="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c4286295177-204" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Update these values
-JWT_SECRET=your_new_jwt_secret_from_step4
-ENCRYPTION_KEY=your_new_encryption_key_from_step4
-
-# Optional: Choose database type (new in v0.4.0)
-DATABASE_TYPE=postgresql
-
-# For SQLite
-SQLITE_PATH=/data/totp-sync.db
-
-# For PostgreSQL
-DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 6: Restart Application</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c4286295177="" class="ng-tns-c4286295177-205 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c4286295177="" class="code-block ng-tns-c4286295177-205 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQlQM"><div _ngcontent-ng-c4286295177="" class="code-block-decoration header-formatted gds-title-s ng-tns-c4286295177-205 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-205" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Bash</span><div _ngcontent-ng-c4286295177="" class="buttons ng-tns-c4286295177-205 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c4286295177="" aria-label="Kopiuj kod" mat-icon-button="" mattooltip="Kopiuj kod" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c4286295177-205 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c4286295177="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c4286295177="" class="formatted-code-block-internal-container ng-tns-c4286295177-205" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c4286295177="" class="animated-opacity ng-tns-c4286295177-205" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-205" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c4286295177="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c4286295177-205" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Restart to load new configuration</span>
-docker compose restart backend
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Powinieneś zobaczyć:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c4286295177="" class="ng-tns-c4286295177-206 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c4286295177="" class="code-block ng-tns-c4286295177-206 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQlgM"><!----><div _ngcontent-ng-c4286295177="" class="formatted-code-block-internal-container ng-tns-c4286295177-206" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c4286295177="" class="animated-opacity ng-tns-c4286295177-206" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c4286295177="" class="ng-tns-c4286295177-206" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c4286295177="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c4286295177-206 no-decoration-radius" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">✅ Database connected (SQLite or PostgreSQL)
-✅ Database tables initialized
-🚀 TOTP Sync Backend running on port 3000
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 7: Register New Account</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Musisz stworzyć nowe konto, ponieważ szyfrowanie uległo zmianie:</p><ol start="1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Open <code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">http://localhost:5173</code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Click <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"Register"</b></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Enter email and password</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Set up 2FA (if enabled)</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Save backup codes</b> (ważne!)</p></li></ol><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 8: Import Your Data</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Teraz zaimportuj eksportowane wpisy:</p><ol start="1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Login to your new account</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Go to <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Settings → Import</b></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Choose your export file from Step 1</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Select import mode: <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Merge</b> lub <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Replace</b></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Click <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"Import"</b></p></li></ol><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Czekaj na potwierdzenie: <code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">✅ Successfully imported X entries</code></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 9: Verify Everything Works</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Testuj kody TOTP i logowanie 2FA.</p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Step 10: Cleanup (Optional)</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Usuń stare kopie zapasowe i niezaszyfrowane pliki eksportu.</p><hr style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">🆘 Troubleshooting</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Problem: "ENCRYPTION_KEY must be exactly 32 characters"</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Przyczyna: Zły format klucza (base64 zamiast hex).</p><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Rozwiązanie: Wygeneruj klucz w formacie hex, używając: openssl rand -hex 16.</p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Problem: "Failed to decrypt secret"</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Przyczyna: Próba użycia starych, zaszyfrowanych danych z nowym szyfrowaniem.</p><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Rozwiązanie: Wyeksportuj dane ze starej wersji (Krok 1), usuń starą bazę danych (docker compose down -v), zrestartuj i zaimportuj dane (Krok 8).</p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Problem: Can't login to old version to export</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Przyczyna: Już zaktualizowano do v0.4.0.</p><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Rozwiązanie: Jeśli masz kopię zapasową bazy danych, wróć do v0.3.0 (git checkout v0.3.0-beta), przywróć bazę, wyeksportuj, a następnie ponownie zaktualizuj do v0.4.0.</p><hr style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">🔄 Database Migration</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Możliwość przełączania między bazami (PostgreSQL ↔ SQLite) w v0.4.0. Pamiętaj, że migracja zawsze wymaga <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">export/import</b>.</p><hr style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">📊 Version Comparison</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p>
-Feature | v0.3.0 | v0.4.0
--- | -- | --
-Encryption | CryptoJS AES-256-CBC | Native crypto AES-256-GCM
-Database | PostgreSQL only | PostgreSQL or SQLite
-Encryption key | Any format | Hex format (32 chars)
-Data migration | N/A | Export/import required
-
-<hr style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">📞 Need Help?</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Jeśli napotkasz problemy:</p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><link-block _nghost-ng-c1023153482="" class="ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><a _ngcontent-ng-c1023153482="" target="_blank" rel="noopener" externallink="" _nghost-ng-c118460782="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" href="https://github.com/PrzemekSkw/totp-sync/discussions" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQmgM" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">GitHub Discussions</a><!----></link-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><link-block _nghost-ng-c1023153482="" class="ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><a _ngcontent-ng-c1023153482="" target="_blank" rel="noopener" externallink="" _nghost-ng-c118460782="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:[[&quot;r_4feb1aedd580acce&quot;,&quot;c_816c4e8227d0568c&quot;,null,&quot;rc_4db91feda230bb26&quot;,null,null,&quot;pl&quot;,null,1,null,null,1,0]]" href="https://github.com/PrzemekSkw/totp-sync/issues" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahgKEwi1mb2nscmQAxUAAAAAHQAAAAAQmwM" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Open an Issue</a><!----></link-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element></p></li></ul><hr style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Last Updated: October 2024</p><p style="padding-top: 0px; padding-bottom: 0px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Applies to: v0.4.0-beta and later</p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Remember:</b> Always export before updating! 💾</p></body></html>Migration GuideGuide for migrating from older versions of TOTP Sync to v0.4.0 and later.⚠️ Important NoticeVersion v0.4.0 introduces breaking changes in encryption. TOTP secrets encrypted with v0.3.0 or older cannot be decrypted in v0.4.0+ due to:Migration from CryptoJS to native Node.js cryptoChange from AES-256-CBC to AES-256-GCMDifferent encryption format (added IV and authentication tags)You must export and re-import your data to complete the migration.🔄 Migration PathMigrating from v0.3.0 or older to v0.4.0+:Time required: 5-10 minutesDifficulty: EasyData loss risk: None (if you follow steps)📋 Migration StepsStep 1: Export Your Data (Old Version)Before updating, export all your TOTP entries:Login to your current installation (v0.3.0 or older)Go to Settings (⚙️ icon in top right)Click "Export Entries"Choose "JSON Format" (recommended)Save the file to a safe locationExample filename: totp-export-2024-10-29.jsonStep 2: Backup Your EnvironmentBackup your configuration before updating:Bash# Backup .env file
+<html><head></head><body><h1>Migration Guide</h1>
+<p>Guide for migrating from older versions of TOTP Sync to v0.4.0 and later.</p>
+<h2>⚠️ Important Notice</h2>
+<p>Version v0.4.0 introduces breaking changes in encryption. TOTP secrets encrypted with v0.3.0 or older cannot be decrypted in v0.4.0+ due to:</p>
+<ul>
+<li>Migration from CryptoJS to native Node.js crypto</li>
+<li>Change from AES-256-CBC to AES-256-GCM</li>
+<li>Different encryption format (added IV and authentication tags)</li>
+</ul>
+<p>You must export and re-import your data to complete the migration.</p>
+<h2>🔄 Migration Path</h2>
+<p>Migrating from v0.3.0 or older to v0.4.0+:</p>
+<ul>
+<li>Time required: 5-10 minutes</li>
+<li>Difficulty: Easy</li>
+<li>Data loss risk: None (if you follow steps)</li>
+</ul>
+<h2>📋 Migration Steps</h2>
+<h3>Step 1: Export Your Data (Old Version)</h3>
+<p>Before updating, export all your TOTP entries:</p>
+<ol>
+<li>Login to your current installation (v0.3.0 or older)</li>
+<li>Go to Settings (⚙️ icon in top right)</li>
+<li>Click "Export Entries"</li>
+<li>Choose "JSON Format" (recommended)</li>
+<li>Save the file to a safe location</li>
+</ol>
+<p>Alternative: Use URI format if you prefer. This format is compatible with other 2FA apps, but produces larger file sizes.</p>
+<p>Example filename: <code>totp-export-2024-10-29.json</code></p>
+<h3>Step 2: Backup Your Environment</h3>
+<p>Backup your configuration before updating:</p>
+<pre><code class="language-bash"># Backup .env file
 cp .env .env.backup
 
 # Backup database (if using PostgreSQL)
-docker exec totp-sync-db pg_dump -U totp_user totp_sync > backup-pre-v0.4.0.sql
+docker exec totp-sync-db pg_dump -U totp_user totp_sync &gt; backup-pre-v0.4.0.sql
 
 # Or backup SQLite file
 docker cp totp-sync-backend:/data/totp-sync.db backup-pre-v0.4.0.db
-Store these backups in a safe location.Step 3: Update ApplicationPull the latest version and rebuild:Bashcd ~/projekt/totp-sync
+</code></pre>
+<p>Store these backups in a safe location.</p>
+<h3>Step 3: Update Application</h3>
+<p>Pull the latest version and rebuild:</p>
+<pre><code class="language-bash">cd ~/projekt/totp-sync
 
 # Pull latest code
 git pull origin main
+
+# Check you're on v0.4.0
+git log --oneline -1
 
 # Stop containers
 docker compose down
@@ -79,15 +60,29 @@ docker compose build --no-cache
 
 # Start updated application
 docker compose up -d
-Step 4: Generate New Secretsv0.4.0 requires different secret generation:Bash# Generate JWT Secret (same as before)
+</code></pre>
+<h3>Step 4: Generate New Secrets</h3>
+<p>v0.4.0 requires different secret generation:</p>
+<pre><code class="language-bash"># Generate JWT Secret (same as before)
 JWT_SECRET=$(openssl rand -base64 32)
 echo "JWT_SECRET=$JWT_SECRET"
 
 # Generate Encryption Key (NEW FORMAT - must be hex!)
 ENCRYPTION_KEY=$(openssl rand -hex 16)
 echo "ENCRYPTION_KEY=$ENCRYPTION_KEY"
-Ważne:ENCRYPTION_KEY jest teraz w formacie hex (nie base64).Musi mieć dokładnie 32 znaki (16 bajtów w hex).Stare klucze base64 NIE będą działać.Step 5: Update .env FileEdit your .env file:Bashnano .env
-Wymagane zmiany:Fragment kodu# Update these values
+</code></pre>
+<p>Important notes:</p>
+<ul>
+<li><code>ENCRYPTION_KEY</code> is now hex format (not base64)</li>
+<li>Must be exactly 32 characters (16 bytes in hex)</li>
+<li>Old base64 keys will NOT work</li>
+</ul>
+<h3>Step 5: Update .env File</h3>
+<p>Edit your <code>.env</code> file:</p>
+<pre><code class="language-bash">nano .env
+</code></pre>
+<p>Required changes:</p>
+<pre><code class="language-env"># Update these values
 JWT_SECRET=your_new_jwt_secret_from_step4
 ENCRYPTION_KEY=your_new_encryption_key_from_step4
 
@@ -99,9 +94,664 @@ SQLITE_PATH=/data/totp-sync.db
 
 # For PostgreSQL
 DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
-Step 6: Restart ApplicationBash# Restart to load new configuration
+</code></pre>
+<p>Save and exit (Ctrl+X, Y, Enter).</p>
+<h3>Step 6: Restart Application</h3>
+<pre><code class="language-bash"># Restart to load new configuration
 docker compose restart backend
-Powinieneś zobaczyć:✅ Database connected (SQLite or PostgreSQL)
+
+# Verify it's running
+docker compose logs backend | tail -20
+</code></pre>
+<p>You should see:</p>
+<pre><code>✅ Database connected (SQLite or PostgreSQL)
 ✅ Database tables initialized
 🚀 TOTP Sync Backend running on port 3000
-Step 7: Register New AccountMusisz stworzyć nowe konto, ponieważ szyfrowanie uległo zmianie:Open http://localhost:5173Click "Register"Enter email and passwordSet up 2FA (if enabled)Save backup codes (ważne!)Step 8: Import Your DataTeraz zaimportuj eksportowane wpisy:Login to your new accountGo to Settings → ImportChoose your export file from Step 1Select import mode: Merge lub ReplaceClick "Import"Czekaj na potwierdzenie: ✅ Successfully imported X entriesStep 9: Verify Everything WorksTestuj kody TOTP i logowanie 2FA.Step 10: Cleanup (Optional)Usuń stare kopie zapasowe i niezaszyfrowane pliki eksportu.🆘 TroubleshootingProblem: "ENCRYPTION_KEY must be exactly 32 characters"Przyczyna: Zły format klucza (base64 zamiast hex).Rozwiązanie: Wygeneruj klucz w formacie hex, używając: openssl rand -hex 16.Problem: "Failed to decrypt secret"Przyczyna: Próba użycia starych, zaszyfrowanych danych z nowym szyfrowaniem.Rozwiązanie: Wyeksportuj dane ze starej wersji (Krok 1), usuń starą bazę danych (docker compose down -v), zrestartuj i zaimportuj dane (Krok 8).Problem: Can't login to old version to exportPrzyczyna: Już zaktualizowano do v0.4.0.Rozwiązanie: Jeśli masz kopię zapasową bazy danych, wróć do v0.3.0 (git checkout v0.3.0-beta), przywróć bazę, wyeksportuj, a następnie ponownie zaktualizuj do v0.4.0.🔄 Database MigrationMożliwość przełączania między bazami (PostgreSQL ↔ SQLite) w v0.4.0. Pamiętaj, że migracja zawsze wymaga export/import.📊 Version ComparisonFeaturev0.3.0v0.4.0EncryptionCryptoJS AES-256-CBCNative crypto AES-256-GCMDatabasePostgreSQL onlyPostgreSQL or SQLiteEncryption keyAny formatHex format (32 chars)Data migrationN/AExport/import required📞 Need Help?Jeśli napotkasz problemy:[GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)[Open an Issue](https://github.com/PrzemekSkw/totp-sync/issues)Last Updated: October 2024Applies to: v0.4.0-beta and laterRemember: Always export before updating! 💾
+</code></pre>
+<h3>Step 7: Register New Account</h3>
+<p>You must create a new account because encryption changed:</p>
+<ol>
+<li>Open http://localhost:5173</li>
+<li>Click "Register"</li>
+<li>Enter email and password</li>
+<li>Set up 2FA (if enabled)</li>
+<li>Save backup codes (important!)</li>
+</ol>
+<h3>Step 8: Import Your Data</h3>
+<p>Now import your exported entries:</p>
+<ol>
+<li>Login to your new account</li>
+<li>Go to Settings → Import</li>
+<li>Choose your export file from Step 1</li>
+<li>Select import mode:
+<ul>
+<li>Merge: Add to existing entries (recommended for first import)</li>
+<li>Replace: Delete all and import</li>
+</ul>
+</li>
+<li>Click "Import"</li>
+</ol>
+<p>Wait for confirmation: <code>✅ Successfully imported X entries</code></p>
+<h3>Step 9: Verify Everything Works</h3>
+<p>Test your TOTP codes:</p>
+<ol>
+<li>Open an entry</li>
+<li>Check the 6-digit code</li>
+<li>Verify it matches your authenticator app (optional)</li>
+<li>Test code refresh (wait 30 seconds)</li>
+</ol>
+<p>Test 2FA login:</p>
+<ol>
+<li>Logout</li>
+<li>Login with email, password, and 2FA code</li>
+<li>Verify you can access dashboard</li>
+</ol>
+<h3>Step 10: Cleanup (Optional)</h3>
+<p>After verifying everything works:</p>
+<pre><code class="language-bash"># Remove old backups (after 1-2 weeks of testing)
+rm .env.backup
+rm backup-pre-v0.4.0.*
+
+# Remove export file (but keep encrypted backup)
+# First, encrypt it:
+gpg --symmetric --cipher-algo AES256 totp-export-2024-10-29.json
+
+# Then delete original unencrypted file
+rm totp-export-2024-10-29.json
+</code></pre>
+<h2>🆘 Troubleshooting</h2>
+<h3>Problem: "ENCRYPTION_KEY must be exactly 32 characters"</h3>
+<p>Cause: Wrong key format (base64 instead of hex)</p>
+<p>Solution:</p>
+<pre><code class="language-bash"># Generate correct hex key (32 chars)
+openssl rand -hex 16
+
+# Update .env with new key
+nano .env
+</code></pre>
+<h3>Problem: "Failed to decrypt secret"</h3>
+<p>Cause: Trying to use old encrypted data with new encryption</p>
+<p>Solution:</p>
+<ol>
+<li>Export data from old version (Step 1)</li>
+<li>Delete old database: <code>docker compose down -v</code></li>
+<li>Restart with new version</li>
+<li>Re-import data (Step 8)</li>
+</ol>
+<h3>Problem: Import fails with "Invalid format"</h3>
+<p>Cause: Corrupted export file or wrong format</p>
+<p>Solution:</p>
+<ol>
+<li>Check export file is valid JSON</li>
+<li>Try exporting again from old version</li>
+<li>Use URI format instead of JSON</li>
+</ol>
+<h3>Problem: Can't login to old version to export</h3>
+<p>Cause: Already updated to v0.4.0</p>
+<p>Solution:</p>
+<p>If you have database backup:</p>
+<ol>
+<li>Rollback to v0.3.0:</li>
+</ol>
+<pre><code class="language-bash">git checkout v0.3.0-beta
+docker compose down
+docker compose up -d
+</code></pre>
+<ol start="2">
+<li>Restore old database</li>
+<li>Export entries</li>
+<li>Update to v0.4.0 again</li>
+</ol>
+<p>If no backup, data is lost (cannot decrypt with new code) and you must start fresh with v0.4.0. Prevention: Always export before major updates.</p>
+<h3>Problem: 2FA codes don't match authenticator app</h3>
+<p>Cause: Time synchronization issue</p>
+<p>Solution:</p>
+<pre><code class="language-bash"># Check container time
+docker exec totp-sync-backend date
+
+# Should match your system time
+date
+
+# If different, sync system time:
+sudo ntpdate -s time.nist.gov
+</code></pre>
+<h2>🔄 Database Migration</h2>
+<p>New in v0.4.0: You can switch between databases.</p>
+<h3>PostgreSQL → SQLite</h3>
+<pre><code class="language-bash"># 1. Export entries from web UI
+# 2. Edit .env:
+DATABASE_TYPE=sqlite
+SQLITE_PATH=/data/totp-sync.db
+
+# 3. Restart
+docker compose down
+docker compose up -d
+
+# 4. Re-import entries
+</code></pre>
+<h3>SQLite → PostgreSQL</h3>
+<pre><code class="language-bash"># 1. Export entries from web UI
+# 2. Edit .env:
+DATABASE_TYPE=postgresql
+DATABASE_URL=postgresql://totp_user:password@postgres:5432/totp_sync
+
+# 3. Restart
+docker compose down
+docker compose up -d
+
+# 4. Re-import entries
+</code></pre>
+<p>Note: No automatic migration - always export/import.</p>
+<h2>✅ Post-Migration Checklist</h2>
+<p>After successful migration, verify:</p>
+<ul>
+<li>[ ] All entries imported correctly</li>
+<li>[ ] TOTP codes are generating</li>
+<li>[ ] 2FA login works</li>
+<li>[ ] Backup codes saved securely</li>
+<li>[ ] Export/import functionality works</li>
+<li>[ ] Search and filtering work</li>
+<li>[ ] Dark mode toggle works</li>
+<li>[ ] Settings can be changed</li>
+<li>[ ] Old version stopped/removed</li>
+<li>[ ] Backups stored safely</li>
+</ul>
+<h2>📊 Version Comparison</h2>
+
+Feature | v0.3.0 | v0.4.0
+-- | -- | --
+Encryption | CryptoJS AES-256-CBC | Native crypto AES-256-GCM
+Database | PostgreSQL only | PostgreSQL or SQLite
+Node.js | 18 | 20
+Security audit | Some vulnerabilities | Zero vulnerabilities
+Encryption key | Any format | Hex format (32 chars)
+Data migration | N/A | Export/import required
+
+
+<h2>🎯 Best Practices</h2>
+<h3>Regular Exports</h3>
+<p>Create a weekly export routine:</p>
+<pre><code class="language-bash">#!/bin/bash
+DATE=$(date +%Y%m%d)
+# Login and export manually from web UI
+# Save to: ~/backups/totp-export-$DATE.json
+</code></pre>
+<h3>Test Imports</h3>
+<ul>
+<li>Import to test account first</li>
+<li>Verify all codes work</li>
+<li>Then import to production</li>
+</ul>
+<h3>Keep Multiple Backups</h3>
+<ul>
+<li>Export file (encrypted)</li>
+<li>Database backup</li>
+<li><code>.env</code> file backup</li>
+<li>Store in 3 different locations</li>
+</ul>
+<h3>Version Pinning</h3>
+<p>Stay on specific version until ready to update:</p>
+<pre><code class="language-bash">git checkout v0.4.0-beta
+</code></pre>
+<h2>🚨 Common Mistakes to Avoid</h2>
+<p>Things to avoid:</p>
+<ul>
+<li>Updating without exporting first</li>
+<li>Reusing old <code>ENCRYPTION_KEY</code></li>
+<li>Deleting backups immediately</li>
+<li>Skipping verification steps</li>
+<li>Using base64 for <code>ENCRYPTION_KEY</code> in v0.4.0</li>
+</ul>
+<p>Things to do:</p>
+<ul>
+<li>Export before every major update</li>
+<li>Test on backup first</li>
+<li>Keep backups for 30 days</li>
+<li>Verify imports completely</li>
+<li>Use hex format for <code>ENCRYPTION_KEY</code></li>
+</ul>
+<h2>📞 Need Help?</h2>
+<p>If you encounter migration issues:</p>
+<ul>
+<li><a href="https://github.com/PrzemekSkw/totp-sync/discussions">GitHub Discussions</a></li>
+<li><a href="https://github.com/PrzemekSkw/totp-sync/issues">Open an Issue</a></li>
+<li>Email: totp.sync@gmail.com</li>
+</ul>
+<p>When reporting issues, include:</p>
+<ul>
+<li>Source version (v0.3.0, v0.2.0, etc.)</li>
+<li>Target version (v0.4.0)</li>
+<li>Error messages</li>
+<li>Steps already tried</li>
+</ul>
+<h2>📚 Additional Resources</h2>
+<ul>
+<li><a href="https://claude.ai/chat/Installation-Guide">Installation Guide</a></li>
+<li><a href="https://claude.ai/chat/Configuration">Configuration</a></li>
+<li><a href="https://claude.ai/chat/Security">Security</a></li>
+<li><a href="https://claude.ai/chat/Troubleshooting">Troubleshooting</a></li>
+<li><a href="https://github.com/PrzemekSkw/totp-sync#-changelog">Changelog</a></li>
+</ul>
+<hr>
+<p><strong>Last Updated:</strong> October 2024<br>
+<strong>Applies to:</strong> v0.4.0-beta and later</p>
+<p><strong>Remember:</strong> Always export before updating! 💾</p></body></html># Migration Guide
+
+Guide for migrating from older versions of TOTP Sync to v0.4.0 and later.
+
+## ⚠️ Important Notice
+
+Version v0.4.0 introduces breaking changes in encryption. TOTP secrets encrypted with v0.3.0 or older cannot be decrypted in v0.4.0+ due to:
+
+- Migration from CryptoJS to native Node.js crypto
+- Change from AES-256-CBC to AES-256-GCM
+- Different encryption format (added IV and authentication tags)
+
+You must export and re-import your data to complete the migration.
+
+## 🔄 Migration Path
+
+Migrating from v0.3.0 or older to v0.4.0+:
+
+- Time required: 5-10 minutes
+- Difficulty: Easy
+- Data loss risk: None (if you follow steps)
+
+## 📋 Migration Steps
+
+### Step 1: Export Your Data (Old Version)
+
+Before updating, export all your TOTP entries:
+
+1. Login to your current installation (v0.3.0 or older)
+2. Go to Settings (⚙️ icon in top right)
+3. Click "Export Entries"
+4. Choose "JSON Format" (recommended)
+5. Save the file to a safe location
+
+Alternative: Use URI format if you prefer. This format is compatible with other 2FA apps, but produces larger file sizes.
+
+Example filename: `totp-export-2024-10-29.json`
+
+### Step 2: Backup Your Environment
+
+Backup your configuration before updating:
+
+```bash
+# Backup .env file
+cp .env .env.backup
+
+# Backup database (if using PostgreSQL)
+docker exec totp-sync-db pg_dump -U totp_user totp_sync > backup-pre-v0.4.0.sql
+
+# Or backup SQLite file
+docker cp totp-sync-backend:/data/totp-sync.db backup-pre-v0.4.0.db
+```
+
+Store these backups in a safe location.
+
+### Step 3: Update Application
+
+Pull the latest version and rebuild:
+
+```bash
+cd ~/projekt/totp-sync
+
+# Pull latest code
+git pull origin main
+
+# Check you're on v0.4.0
+git log --oneline -1
+
+# Stop containers
+docker compose down
+
+# Optional: Clean old data (⚠️ DELETES EVERYTHING)
+docker compose down -v
+
+# Rebuild with new version
+docker compose build --no-cache
+
+# Start updated application
+docker compose up -d
+```
+
+### Step 4: Generate New Secrets
+
+v0.4.0 requires different secret generation:
+
+```bash
+# Generate JWT Secret (same as before)
+JWT_SECRET=$(openssl rand -base64 32)
+echo "JWT_SECRET=$JWT_SECRET"
+
+# Generate Encryption Key (NEW FORMAT - must be hex!)
+ENCRYPTION_KEY=$(openssl rand -hex 16)
+echo "ENCRYPTION_KEY=$ENCRYPTION_KEY"
+```
+
+Important notes:
+- `ENCRYPTION_KEY` is now hex format (not base64)
+- Must be exactly 32 characters (16 bytes in hex)
+- Old base64 keys will NOT work
+
+### Step 5: Update .env File
+
+Edit your `.env` file:
+
+```bash
+nano .env
+```
+
+Required changes:
+
+```env
+# Update these values
+JWT_SECRET=your_new_jwt_secret_from_step4
+ENCRYPTION_KEY=your_new_encryption_key_from_step4
+
+# Optional: Choose database type (new in v0.4.0)
+DATABASE_TYPE=postgresql
+
+# For SQLite
+SQLITE_PATH=/data/totp-sync.db
+
+# For PostgreSQL
+DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
+```
+
+Save and exit (Ctrl+X, Y, Enter).
+
+### Step 6: Restart Application
+
+```bash
+# Restart to load new configuration
+docker compose restart backend
+
+# Verify it's running
+docker compose logs backend | tail -20
+```
+
+You should see:
+
+```
+✅ Database connected (SQLite or PostgreSQL)
+✅ Database tables initialized
+🚀 TOTP Sync Backend running on port 3000
+```
+
+### Step 7: Register New Account
+
+You must create a new account because encryption changed:
+
+1. Open http://localhost:5173
+2. Click "Register"
+3. Enter email and password
+4. Set up 2FA (if enabled)
+5. Save backup codes (important!)
+
+### Step 8: Import Your Data
+
+Now import your exported entries:
+
+1. Login to your new account
+2. Go to Settings → Import
+3. Choose your export file from Step 1
+4. Select import mode:
+   - Merge: Add to existing entries (recommended for first import)
+   - Replace: Delete all and import
+5. Click "Import"
+
+Wait for confirmation: `✅ Successfully imported X entries`
+
+### Step 9: Verify Everything Works
+
+Test your TOTP codes:
+
+1. Open an entry
+2. Check the 6-digit code
+3. Verify it matches your authenticator app (optional)
+4. Test code refresh (wait 30 seconds)
+
+Test 2FA login:
+
+1. Logout
+2. Login with email, password, and 2FA code
+3. Verify you can access dashboard
+
+### Step 10: Cleanup (Optional)
+
+After verifying everything works:
+
+```bash
+# Remove old backups (after 1-2 weeks of testing)
+rm .env.backup
+rm backup-pre-v0.4.0.*
+
+# Remove export file (but keep encrypted backup)
+# First, encrypt it:
+gpg --symmetric --cipher-algo AES256 totp-export-2024-10-29.json
+
+# Then delete original unencrypted file
+rm totp-export-2024-10-29.json
+```
+
+## 🆘 Troubleshooting
+
+### Problem: "ENCRYPTION_KEY must be exactly 32 characters"
+
+Cause: Wrong key format (base64 instead of hex)
+
+Solution:
+
+```bash
+# Generate correct hex key (32 chars)
+openssl rand -hex 16
+
+# Update .env with new key
+nano .env
+```
+
+### Problem: "Failed to decrypt secret"
+
+Cause: Trying to use old encrypted data with new encryption
+
+Solution:
+
+1. Export data from old version (Step 1)
+2. Delete old database: `docker compose down -v`
+3. Restart with new version
+4. Re-import data (Step 8)
+
+### Problem: Import fails with "Invalid format"
+
+Cause: Corrupted export file or wrong format
+
+Solution:
+
+1. Check export file is valid JSON
+2. Try exporting again from old version
+3. Use URI format instead of JSON
+
+### Problem: Can't login to old version to export
+
+Cause: Already updated to v0.4.0
+
+Solution:
+
+If you have database backup:
+
+1. Rollback to v0.3.0:
+
+```bash
+git checkout v0.3.0-beta
+docker compose down
+docker compose up -d
+```
+
+2. Restore old database
+3. Export entries
+4. Update to v0.4.0 again
+
+If no backup, data is lost (cannot decrypt with new code) and you must start fresh with v0.4.0. Prevention: Always export before major updates.
+
+### Problem: 2FA codes don't match authenticator app
+
+Cause: Time synchronization issue
+
+Solution:
+
+```bash
+# Check container time
+docker exec totp-sync-backend date
+
+# Should match your system time
+date
+
+# If different, sync system time:
+sudo ntpdate -s time.nist.gov
+```
+
+## 🔄 Database Migration
+
+New in v0.4.0: You can switch between databases.
+
+### PostgreSQL → SQLite
+
+```bash
+# 1. Export entries from web UI
+# 2. Edit .env:
+DATABASE_TYPE=sqlite
+SQLITE_PATH=/data/totp-sync.db
+
+# 3. Restart
+docker compose down
+docker compose up -d
+
+# 4. Re-import entries
+```
+
+### SQLite → PostgreSQL
+
+```bash
+# 1. Export entries from web UI
+# 2. Edit .env:
+DATABASE_TYPE=postgresql
+DATABASE_URL=postgresql://totp_user:password@postgres:5432/totp_sync
+
+# 3. Restart
+docker compose down
+docker compose up -d
+
+# 4. Re-import entries
+```
+
+Note: No automatic migration - always export/import.
+
+## ✅ Post-Migration Checklist
+
+After successful migration, verify:
+
+- [ ] All entries imported correctly
+- [ ] TOTP codes are generating
+- [ ] 2FA login works
+- [ ] Backup codes saved securely
+- [ ] Export/import functionality works
+- [ ] Search and filtering work
+- [ ] Dark mode toggle works
+- [ ] Settings can be changed
+- [ ] Old version stopped/removed
+- [ ] Backups stored safely
+
+## 📊 Version Comparison
+
+| Feature | v0.3.0 | v0.4.0 |
+|---------|--------|--------|
+| Encryption | CryptoJS AES-256-CBC | Native crypto AES-256-GCM |
+| Database | PostgreSQL only | PostgreSQL or SQLite |
+| Node.js | 18 | 20 |
+| Security audit | Some vulnerabilities | Zero vulnerabilities |
+| Encryption key | Any format | Hex format (32 chars) |
+| Data migration | N/A | Export/import required |
+
+## 🎯 Best Practices
+
+### Regular Exports
+
+Create a weekly export routine:
+
+```bash
+#!/bin/bash
+DATE=$(date +%Y%m%d)
+# Login and export manually from web UI
+# Save to: ~/backups/totp-export-$DATE.json
+```
+
+### Test Imports
+
+- Import to test account first
+- Verify all codes work
+- Then import to production
+
+### Keep Multiple Backups
+
+- Export file (encrypted)
+- Database backup
+- `.env` file backup
+- Store in 3 different locations
+
+### Version Pinning
+
+Stay on specific version until ready to update:
+
+```bash
+git checkout v0.4.0-beta
+```
+
+## 🚨 Common Mistakes to Avoid
+
+Things to avoid:
+
+- Updating without exporting first
+- Reusing old `ENCRYPTION_KEY`
+- Deleting backups immediately
+- Skipping verification steps
+- Using base64 for `ENCRYPTION_KEY` in v0.4.0
+
+Things to do:
+
+- Export before every major update
+- Test on backup first
+- Keep backups for 30 days
+- Verify imports completely
+- Use hex format for `ENCRYPTION_KEY`
+
+## 📞 Need Help?
+
+If you encounter migration issues:
+
+- [[GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)](https://github.com/PrzemekSkw/totp-sync/discussions)
+- [[Open an Issue](https://github.com/PrzemekSkw/totp-sync/issues)](https://github.com/PrzemekSkw/totp-sync/issues)
+- Email: totp.sync@gmail.com
+
+When reporting issues, include:
+
+- Source version (v0.3.0, v0.2.0, etc.)
+- Target version (v0.4.0)
+- Error messages
+- Steps already tried
+
+## 📚 Additional Resources
+
+- [[Installation Guide](https://claude.ai/chat/Installation-Guide)](Installation-Guide)
+- [[Configuration](https://claude.ai/chat/Configuration)](Configuration)
+- [[Security](https://claude.ai/chat/Security)](Security)
+- [[Troubleshooting](https://claude.ai/chat/Troubleshooting)](Troubleshooting)
+- [[Changelog](https://github.com/PrzemekSkw/totp-sync#-changelog)](https://github.com/PrzemekSkw/totp-sync#-changelog)
+
+---
+
+**Last Updated:** October 2024  
+**Applies to:** v0.4.0-beta and later
+
+**Remember:** Always export before updating! 💾
