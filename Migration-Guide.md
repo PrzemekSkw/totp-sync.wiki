@@ -97,12 +97,12 @@ JWT_SECRET=your_new_jwt_secret_from_step4
 ENCRYPTION_KEY=your_new_encryption_key_from_step4
 
 # Optional: Choose database type (new in v0.4.0)
-DATABASE_TYPE=postgresql  # or 'sqlite'
+DATABASE_TYPE=postgresql
 
-# If using SQLite (new option!)
+# For SQLite
 SQLITE_PATH=/data/totp-sync.db
 
-# If using PostgreSQL (existing)
+# For PostgreSQL
 DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
 </code></pre>
 <p><strong>Save</strong> and exit (Ctrl+X, Y, Enter).</p>
@@ -502,12 +502,12 @@ JWT_SECRET=your_new_jwt_secret_from_step4
 ENCRYPTION_KEY=your_new_encryption_key_from_step4
 
 # Optional: Choose database type (new in v0.4.0)
-DATABASE_TYPE=postgresql  # or 'sqlite'
+DATABASE_TYPE=postgresql
 
-# If using SQLite (new option!)
+# For SQLite
 SQLITE_PATH=/data/totp-sync.db
 
-# If using PostgreSQL (existing)
+# For PostgreSQL
 DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
 ```
 
