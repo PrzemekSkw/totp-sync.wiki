@@ -1,5 +1,10 @@
 # Installation Guide
 
+> **Current Version:** v0.4.0-beta  
+> **Breaking Change:** Not compatible with data from v0.3.0 or older. [Migration Guide →](Migration-Guide)
+
+---
+
 ## Prerequisites
 
 - Docker & Docker Compose
