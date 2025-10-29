@@ -2,7 +2,15 @@
 
 Planned features and improvements for TOTP Sync.
 
-## ✅ v0.3.0-beta - COMPLETED (October 2025)
+## ✅ v0.4.0-beta - CURRENT (October 2024)
+- ✅ **Security upgrade** - Removed CryptoJS dependency
+- ✅ **Native Node.js crypto** - AES-256-GCM encryption
+- ✅ **Database flexibility** - SQLite and PostgreSQL support
+- ✅ **Node.js 20** - Updated runtime
+- ✅ **Zero security vulnerabilities** - Clean audit
+**Status: Released** 🎉
+
+## ✅ v0.3.0-beta - COMPLETED (October 2024)
 - ✅ **Search functionality** - Live filtering by account name and issuer
 - ✅ Expandable search bar with smooth animations
 - ✅ Result counter - Shows "X of Y" matches
@@ -10,7 +18,7 @@ Planned features and improvements for TOTP Sync.
 - ✅ Client-side filtering for 100+ entries
 **Status: Released** 🎉
 
-## ✅ v0.2.0-beta - COMPLETED (October 2025)
+## ✅ v0.2.0-beta - COMPLETED (October 2024)
 - ✅ Fix 2FA Login - Now working correctly
 - ✅ Fix Mandatory 2FA Registration - Flow completed
 - ✅ UI Improvements - Removed unused icons, added custom branding
@@ -19,7 +27,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 📱 Mobile (v0.4.0)
+## 📱 Mobile (v0.5.0)
 
 **Android Application:**
 
@@ -35,7 +43,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🍎 iOS Support (v0.5.0)
+## 🍎 iOS Support (v0.6.0)
 
 **iOS Application:**
 
@@ -50,7 +58,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## ✨ Features (v0.6.0)
+## ✨ Features (v0.7.0)
 
 **User-Requested Features:**
 
@@ -67,7 +75,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🔐 Security Enhancements (v0.7.0)
+## 🔐 Security Enhancements (v0.8.0)
 
 **Advanced Security:**
 
@@ -84,7 +92,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🌐 Integration & API (v0.8.0)
+## 🌐 Integration & API (v0.9.0)
 
 **Third-Party Integration:**
 
@@ -100,7 +108,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🔑 Authentication Methods (v0.9.0)
+## 🔑 Authentication Methods (v0.9.1)
 
 **Alternative Login Options:**
 
@@ -135,7 +143,7 @@ OIDC_SCOPE=openid profile email
 
 ---
 
-## 🌐 Reverse Proxy & SSL (v0.9.5)
+## 🌐 Reverse Proxy & SSL (v0.9.2)
 
 **Production Deployment Support:**
 
