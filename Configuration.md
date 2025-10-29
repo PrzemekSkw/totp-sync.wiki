@@ -8,10 +8,12 @@ All configuration is done via environment variables in the `.env` file.
 
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
-| `POSTGRES_DB` | Database name | `totp` | Yes |
-| `POSTGRES_USER` | Database user | `totp` | Yes |
-| `POSTGRES_PASSWORD` | Database password | - | Yes |
-| `DATABASE_URL` | Full connection string | - | Yes |
+| `DATABASE_TYPE` | Database backend | `sqlite` | Yes |
+| `SQLITE_PATH` | SQLite database file path | `/data/totp-sync.db` | If using SQLite |
+| `POSTGRES_DB` | PostgreSQL database name | `totp_sync` | If using PostgreSQL |
+| `POSTGRES_USER` | PostgreSQL user | `totp_user` | If using PostgreSQL |
+| `POSTGRES_PASSWORD` | PostgreSQL password | - | If using PostgreSQL |
+| `DATABASE_URL` | Full PostgreSQL connection string | - | If using PostgreSQL |
 
 Example:
 ```env
