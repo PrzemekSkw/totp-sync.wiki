@@ -157,10 +157,11 @@ docker compose logs backend | tail -20
 rm .env.backup
 rm backup-pre-v0.4.0.*
 
-# Remove export file (keep encrypted backup)
-# Encrypt it first:
+# Remove export file (but keep encrypted backup)
+# First, encrypt it:
 gpg --symmetric --cipher-algo AES256 totp-export-2024-10-29.json
-# Then delete original
+
+# Then delete original unencrypted file
 rm totp-export-2024-10-29.json
 </code></pre>
 <h2>🆘 Troubleshooting</h2>
@@ -193,7 +194,7 @@ nano .env
 <h3>Problem: Can't login to old version to export</h3>
 <p><strong>Cause:</strong> Already updated to v0.4.0</p>
 <p><strong>Solution:</strong></p>
-<p><strong>If you have database backup:</strong></p>
+<p>If you have database backup:</p>
 <ol>
 <li>Rollback to v0.3.0:</li>
 </ol>
@@ -206,12 +207,12 @@ docker compose up -d
 <li>Export entries</li>
 <li>Update to v0.4.0 again</li>
 </ol>
-<p><strong>If no backup:</strong></p>
+<p>If no backup:</p>
 <ul>
 <li>Data is lost (cannot decrypt with new code)</li>
 <li>Must start fresh with v0.4.0</li>
+<li>Prevention: Always export before major updates!</li>
 </ul>
-<p><strong>Prevention:</strong> Always export before major updates!</p>
 <h3>Problem: 2FA codes don't match authenticator app</h3>
 <p><strong>Cause:</strong> Time synchronization issue</p>
 <p><strong>Solution:</strong></p>
@@ -542,10 +543,11 @@ After verifying everything works:
 rm .env.backup
 rm backup-pre-v0.4.0.*
 
-# Remove export file (keep encrypted backup)
-# Encrypt it first:
+# Remove export file (but keep encrypted backup)
+# First, encrypt it:
 gpg --symmetric --cipher-algo AES256 totp-export-2024-10-29.json
-# Then delete original
+
+# Then delete original unencrypted file
 rm totp-export-2024-10-29.json
 ```
 
@@ -589,7 +591,7 @@ nano .env
 
 **Solution:**
 
-**If you have database backup:**
+If you have database backup:
 1. Rollback to v0.3.0:
 ```bash
 git checkout v0.3.0-beta
@@ -600,11 +602,10 @@ docker compose up -d
 3. Export entries
 4. Update to v0.4.0 again
 
-**If no backup:**
+If no backup:
 - Data is lost (cannot decrypt with new code)
 - Must start fresh with v0.4.0
-
-**Prevention:** Always export before major updates!
+- Prevention: Always export before major updates!
 
 ### Problem: 2FA codes don't match authenticator app
 
