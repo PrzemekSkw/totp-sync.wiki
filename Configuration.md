@@ -20,6 +20,93 @@ POSTGRES_USER=totp
 POSTGRES_PASSWORD=my_secure_password
 DATABASE_URL=postgresql://totp:my_secure_password@postgres:5432/totp
 ```
+## 🔄 Switching Between Databases
+
+TOTP Sync supports two database backends (as of v0.4.0).
+
+### PostgreSQL (Default - Recommended for Production)
+
+**Best for:**
+- Multi-user deployments
+- High availability requirements
+- Production environments
+- Concurrent access
+
+**Configuration:**
+```env
+DATABASE_TYPE=postgresql
+POSTGRES_DB=totp_sync
+POSTGRES_USER=totp_user
+POSTGRES_PASSWORD=your_secure_password
+DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
+```
+
+### SQLite (Lightweight - Great for Personal Use)
+
+**Best for:**
+- Single-user setups
+- Home labs and testing
+- Low resource environments
+- Simple deployments
+
+**Configuration:**
+```env
+DATABASE_TYPE=sqlite
+SQLITE_PATH=/data/totp-sync.db
+```
+
+### How to Switch
+
+1. **Edit `.env` file:**
+```bash
+nano .env
+```
+
+2. **Change `DATABASE_TYPE`:**
+```env
+# For SQLite
+DATABASE_TYPE=sqlite
+
+# OR for PostgreSQL
+DATABASE_TYPE=postgresql
+```
+
+3. **Restart backend:**
+```bash
+docker compose restart backend
+```
+
+4. **Verify in logs:**
+```bash
+docker compose logs backend | grep "Using"
+```
+
+You should see either:
+- `📊 Using SQLITE database`
+- `📊 Using POSTGRESQL database`
+
+### ⚠️ Important Notes
+
+- **Data is NOT migrated automatically** between databases
+- Export your entries before switching databases
+- Re-import after switching to new database
+- Both databases use the same encryption (AES-256-GCM)
+
+### When to Use Each
+
+| Feature | SQLite | PostgreSQL |
+|---------|--------|------------|
+| Setup complexity | ⭐ Very easy | ⭐⭐⭐ Moderate |
+| Performance (1 user) | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| Performance (10+ users) | ⭐⭐ | ⭐⭐⭐⭐⭐ |
+| Backup | ⭐⭐⭐⭐⭐ Copy file | ⭐⭐⭐ pg_dump |
+| Concurrent access | ⭐⭐ Limited | ⭐⭐⭐⭐⭐ Full |
+| Resource usage | ⭐⭐⭐⭐⭐ Minimal | ⭐⭐⭐ Moderate |
+| Production ready | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+
+**Recommendation:**
+- Personal use → SQLite
+- Family/team use → PostgreSQL
 
 ### Backend Security
 
