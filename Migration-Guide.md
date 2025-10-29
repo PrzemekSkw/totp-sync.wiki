@@ -1,6 +1,5 @@
 <html><head></head><body><h1>Migration Guide</h1>
 <p>Guide for migrating from older versions of TOTP Sync to v0.4.0 and later.</p>
-<hr>
 <h2>⚠️ Important Notice</h2>
 <p><strong>Version v0.4.0 introduces breaking changes in encryption!</strong></p>
 <p>TOTP secrets encrypted with v0.3.0 or older <strong>cannot be decrypted</strong> in v0.4.0+ due to:</p>
@@ -10,13 +9,11 @@
 <li>Different encryption format (added IV and authentication tags)</li>
 </ul>
 <p><strong>You must export and re-import your data.</strong></p>
-<hr>
 <h2>🔄 Migration Path</h2>
 <h3>From v0.3.0 or older → v0.4.0+</h3>
 <p><strong>Time required:</strong> 5-10 minutes<br>
 <strong>Difficulty:</strong> Easy<br>
 <strong>Data loss risk:</strong> None (if you follow steps)</p>
-<hr>
 <h2>📋 Migration Steps</h2>
 <h3>Step 1: Export Your Data (Old Version)</h3>
 <p><strong>Before updating</strong>, export all your TOTP entries:</p>
@@ -33,7 +30,6 @@
 <li>Disadvantage: Larger file size</li>
 </ul>
 <p><strong>File example:</strong> <code>totp-export-2024-10-29.json</code></p>
-<hr>
 <h3>Step 2: Backup Your Environment</h3>
 <p><strong>Critical:</strong> Backup your configuration before updating!</p>
 <pre><code class="language-bash"># Backup .env file
@@ -46,7 +42,6 @@ docker exec totp-sync-db pg_dump -U totp_user totp_sync &gt; backup-pre-v0.4.0.s
 docker cp totp-sync-backend:/data/totp-sync.db backup-pre-v0.4.0.db
 </code></pre>
 <p>Store these backups in a <strong>safe location</strong>.</p>
-<hr>
 <h3>Step 3: Update Application</h3>
 <p>Pull the latest version and rebuild:</p>
 <pre><code class="language-bash">cd ~/projekt/totp-sync
@@ -69,7 +64,6 @@ docker compose build --no-cache
 # Start updated application
 docker compose up -d
 </code></pre>
-<hr>
 <h3>Step 4: Generate New Secrets</h3>
 <p><strong>v0.4.0 requires different secret generation!</strong></p>
 <pre><code class="language-bash"># Generate JWT Secret (same as before)
@@ -86,7 +80,6 @@ echo "ENCRYPTION_KEY=$ENCRYPTION_KEY"
 <li>Must be exactly <strong>32 characters</strong> (16 bytes in hex)</li>
 <li>Old base64 keys will <strong>NOT work</strong></li>
 </ul>
-<hr>
 <h3>Step 5: Update .env File</h3>
 <p>Edit your <code>.env</code> file:</p>
 <pre><code class="language-bash">nano .env
@@ -106,7 +99,6 @@ SQLITE_PATH=/data/totp-sync.db
 DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
 </code></pre>
 <p><strong>Save</strong> and exit (Ctrl+X, Y, Enter).</p>
-<hr>
 <h3>Step 6: Restart Application</h3>
 <pre><code class="language-bash"># Restart to load new configuration
 docker compose restart backend
@@ -119,7 +111,6 @@ docker compose logs backend | tail -20
 ✅ Database tables initialized
 🚀 TOTP Sync Backend running on port 3000
 </code></pre>
-<hr>
 <h3>Step 7: Register New Account</h3>
 <p><strong>You must create a new account</strong> because encryption changed:</p>
 <ol>
@@ -129,7 +120,6 @@ docker compose logs backend | tail -20
 <li><strong>Set up 2FA</strong> (if enabled)</li>
 <li><strong>Save backup codes</strong> (important!)</li>
 </ol>
-<hr>
 <h3>Step 8: Import Your Data</h3>
 <p>Now import your exported entries:</p>
 <ol>
@@ -147,7 +137,6 @@ docker compose logs backend | tail -20
 <p>Wait for confirmation:</p>
 <pre><code>✅ Successfully imported X entries
 </code></pre>
-<hr>
 <h3>Step 9: Verify Everything Works</h3>
 <p><strong>Test your TOTP codes:</strong></p>
 <ol>
@@ -162,7 +151,6 @@ docker compose logs backend | tail -20
 <li>Login with email, password, and 2FA code</li>
 <li>Verify you can access dashboard</li>
 </ol>
-<hr>
 <h3>Step 10: Cleanup (Optional)</h3>
 <p>After verifying everything works:</p>
 <pre><code class="language-bash"># Remove old backups (after 1-2 weeks of testing)
@@ -175,7 +163,6 @@ gpg --symmetric --cipher-algo AES256 totp-export-2024-10-29.json
 # Then delete original
 rm totp-export-2024-10-29.json
 </code></pre>
-<hr>
 <h2>🆘 Troubleshooting</h2>
 <h3>Problem: "ENCRYPTION_KEY must be exactly 32 characters"</h3>
 <p><strong>Cause:</strong> Wrong key format (base64 instead of hex)</p>
@@ -186,7 +173,6 @@ openssl rand -hex 16
 # Update .env with new key
 nano .env
 </code></pre>
-<hr>
 <h3>Problem: "Failed to decrypt secret"</h3>
 <p><strong>Cause:</strong> Trying to use old encrypted data with new encryption</p>
 <p><strong>Solution:</strong></p>
@@ -196,7 +182,6 @@ nano .env
 <li>Restart with new version</li>
 <li>Re-import data (Step 8)</li>
 </ol>
-<hr>
 <h3>Problem: Import fails with "Invalid format"</h3>
 <p><strong>Cause:</strong> Corrupted export file or wrong format</p>
 <p><strong>Solution:</strong></p>
@@ -205,7 +190,6 @@ nano .env
 <li>Try exporting again from old version</li>
 <li>Use URI format instead of JSON</li>
 </ol>
-<hr>
 <h3>Problem: Can't login to old version to export</h3>
 <p><strong>Cause:</strong> Already updated to v0.4.0</p>
 <p><strong>Solution:</strong></p>
@@ -228,7 +212,6 @@ docker compose up -d
 <li>Must start fresh with v0.4.0</li>
 </ul>
 <p><strong>Prevention:</strong> Always export before major updates!</p>
-<hr>
 <h3>Problem: 2FA codes don't match authenticator app</h3>
 <p><strong>Cause:</strong> Time synchronization issue</p>
 <p><strong>Solution:</strong></p>
@@ -241,7 +224,6 @@ date
 # If different, sync system time:
 sudo ntpdate -s time.nist.gov
 </code></pre>
-<hr>
 <h2>🔄 Database Migration (PostgreSQL ↔ SQLite)</h2>
 <p><strong>New in v0.4.0:</strong> You can switch between databases!</p>
 <h3>PostgreSQL → SQLite</h3>
@@ -269,7 +251,6 @@ docker compose up -d
 # 4. Re-import entries
 </code></pre>
 <p><strong>Note:</strong> No automatic migration - always export/import!</p>
-<hr>
 <h2>✅ Post-Migration Checklist</h2>
 <p>After successful migration, verify:</p>
 <ul>
@@ -284,7 +265,6 @@ docker compose up -d
 <li>[ ] Old version stopped/removed</li>
 <li>[ ] Backups stored safely</li>
 </ul>
-<hr>
 <h2>📊 Version Comparison</h2>
 
 Feature | v0.3.0 | v0.4.0
@@ -297,33 +277,31 @@ Encryption key | Any format | Hex format (32 chars)
 Data migration | N/A | Export/import required
 
 
-<hr>
 <h2>🎯 Best Practices</h2>
-<p><strong>1. Regular Exports</strong></p>
+<h3>Regular Exports</h3>
 <pre><code class="language-bash"># Weekly export script
 #!/bin/bash
 DATE=$(date +%Y%m%d)
 # Login and export manually from web UI
 # Save to: ~/backups/totp-export-$DATE.json
 </code></pre>
-<p><strong>2. Test Imports</strong></p>
+<h3>Test Imports</h3>
 <ul>
 <li>Import to test account first</li>
 <li>Verify all codes work</li>
 <li>Then import to production</li>
 </ul>
-<p><strong>3. Keep Multiple Backups</strong></p>
+<h3>Keep Multiple Backups</h3>
 <ul>
 <li>Export file (encrypted)</li>
 <li>Database backup</li>
 <li><code>.env</code> file backup</li>
 <li>Store in 3 different locations</li>
 </ul>
-<p><strong>4. Version Pinning</strong></p>
+<h3>Version Pinning</h3>
 <p>Stay on specific version until ready to update:</p>
 <pre><code class="language-bash">git checkout v0.4.0-beta
 </code></pre>
-<hr>
 <h2>🚨 Common Mistakes to Avoid</h2>
 <p><strong>Don't:</strong></p>
 <ul>
@@ -341,7 +319,6 @@ DATE=$(date +%Y%m%d)
 <li>Verify imports completely</li>
 <li>Use hex format for <code>ENCRYPTION_KEY</code></li>
 </ul>
-<hr>
 <h2>📞 Need Help?</h2>
 <p>If you encounter migration issues:</p>
 <ul>
@@ -356,7 +333,6 @@ DATE=$(date +%Y%m%d)
 <li>Error messages</li>
 <li>Steps already tried</li>
 </ul>
-<hr>
 <h2>📚 Additional Resources</h2>
 <ul>
 <li><a href="https://claude.ai/chat/Installation-Guide">Installation Guide</a></li>
@@ -368,12 +344,9 @@ DATE=$(date +%Y%m%d)
 <hr>
 <p><strong>Last Updated:</strong> October 2024<br>
 <strong>Applies to:</strong> v0.4.0-beta and later</p>
-<hr>
 <p><strong>Remember:</strong> Always export before updating! 💾</p></body></html># Migration Guide
 
 Guide for migrating from older versions of TOTP Sync to v0.4.0 and later.
-
----
 
 ## ⚠️ Important Notice
 
@@ -386,8 +359,6 @@ TOTP secrets encrypted with v0.3.0 or older **cannot be decrypted** in v0.4.0+ d
 
 **You must export and re-import your data.**
 
----
-
 ## 🔄 Migration Path
 
 ### From v0.3.0 or older → v0.4.0+
@@ -395,8 +366,6 @@ TOTP secrets encrypted with v0.3.0 or older **cannot be decrypted** in v0.4.0+ d
 **Time required:** 5-10 minutes  
 **Difficulty:** Easy  
 **Data loss risk:** None (if you follow steps)
-
----
 
 ## 📋 Migration Steps
 
@@ -416,8 +385,6 @@ TOTP secrets encrypted with v0.3.0 or older **cannot be decrypted** in v0.4.0+ d
 
 **File example:** `totp-export-2024-10-29.json`
 
----
-
 ### Step 2: Backup Your Environment
 
 **Critical:** Backup your configuration before updating!
@@ -434,8 +401,6 @@ docker cp totp-sync-backend:/data/totp-sync.db backup-pre-v0.4.0.db
 ```
 
 Store these backups in a **safe location**.
-
----
 
 ### Step 3: Update Application
 
@@ -463,8 +428,6 @@ docker compose build --no-cache
 docker compose up -d
 ```
 
----
-
 ### Step 4: Generate New Secrets
 
 **v0.4.0 requires different secret generation!**
@@ -483,8 +446,6 @@ echo "ENCRYPTION_KEY=$ENCRYPTION_KEY"
 - `ENCRYPTION_KEY` is now **hex format** (not base64)
 - Must be exactly **32 characters** (16 bytes in hex)
 - Old base64 keys will **NOT work**
-
----
 
 ### Step 5: Update .env File
 
@@ -513,8 +474,6 @@ DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
 
 **Save** and exit (Ctrl+X, Y, Enter).
 
----
-
 ### Step 6: Restart Application
 
 ```bash
@@ -532,8 +491,6 @@ You should see:
 🚀 TOTP Sync Backend running on port 3000
 ```
 
----
-
 ### Step 7: Register New Account
 
 **You must create a new account** because encryption changed:
@@ -543,8 +500,6 @@ You should see:
 3. Enter **email and password**
 4. **Set up 2FA** (if enabled)
 5. **Save backup codes** (important!)
-
----
 
 ### Step 8: Import Your Data
 
@@ -563,8 +518,6 @@ Wait for confirmation:
 ✅ Successfully imported X entries
 ```
 
----
-
 ### Step 9: Verify Everything Works
 
 **Test your TOTP codes:**
@@ -579,8 +532,6 @@ Wait for confirmation:
 1. Logout
 2. Login with email, password, and 2FA code
 3. Verify you can access dashboard
-
----
 
 ### Step 10: Cleanup (Optional)
 
@@ -598,8 +549,6 @@ gpg --symmetric --cipher-algo AES256 totp-export-2024-10-29.json
 rm totp-export-2024-10-29.json
 ```
 
----
-
 ## 🆘 Troubleshooting
 
 ### Problem: "ENCRYPTION_KEY must be exactly 32 characters"
@@ -615,8 +564,6 @@ openssl rand -hex 16
 nano .env
 ```
 
----
-
 ### Problem: "Failed to decrypt secret"
 
 **Cause:** Trying to use old encrypted data with new encryption
@@ -627,8 +574,6 @@ nano .env
 3. Restart with new version
 4. Re-import data (Step 8)
 
----
-
 ### Problem: Import fails with "Invalid format"
 
 **Cause:** Corrupted export file or wrong format
@@ -637,8 +582,6 @@ nano .env
 1. Check export file is valid JSON
 2. Try exporting again from old version
 3. Use URI format instead of JSON
-
----
 
 ### Problem: Can't login to old version to export
 
@@ -663,8 +606,6 @@ docker compose up -d
 
 **Prevention:** Always export before major updates!
 
----
-
 ### Problem: 2FA codes don't match authenticator app
 
 **Cause:** Time synchronization issue
@@ -680,8 +621,6 @@ date
 # If different, sync system time:
 sudo ntpdate -s time.nist.gov
 ```
-
----
 
 ## 🔄 Database Migration (PostgreSQL ↔ SQLite)
 
@@ -719,8 +658,6 @@ docker compose up -d
 
 **Note:** No automatic migration - always export/import!
 
----
-
 ## ✅ Post-Migration Checklist
 
 After successful migration, verify:
@@ -736,8 +673,6 @@ After successful migration, verify:
 - [ ] Old version stopped/removed
 - [ ] Backups stored safely
 
----
-
 ## 📊 Version Comparison
 
 | Feature | v0.3.0 | v0.4.0 |
@@ -749,11 +684,10 @@ After successful migration, verify:
 | Encryption key | Any format | Hex format (32 chars) |
 | Data migration | N/A | Export/import required |
 
----
-
 ## 🎯 Best Practices
 
-**1. Regular Exports**
+### Regular Exports
+
 ```bash
 # Weekly export script
 #!/bin/bash
@@ -762,25 +696,25 @@ DATE=$(date +%Y%m%d)
 # Save to: ~/backups/totp-export-$DATE.json
 ```
 
-**2. Test Imports**
+### Test Imports
+
 - Import to test account first
 - Verify all codes work
 - Then import to production
 
-**3. Keep Multiple Backups**
+### Keep Multiple Backups
+
 - Export file (encrypted)
 - Database backup
 - `.env` file backup
 - Store in 3 different locations
 
-**4. Version Pinning**
+### Version Pinning
 
 Stay on specific version until ready to update:
 ```bash
 git checkout v0.4.0-beta
 ```
-
----
 
 ## 🚨 Common Mistakes to Avoid
 
@@ -798,8 +732,6 @@ git checkout v0.4.0-beta
 - Verify imports completely
 - Use hex format for `ENCRYPTION_KEY`
 
----
-
 ## 📞 Need Help?
 
 If you encounter migration issues:
@@ -813,8 +745,6 @@ When reporting issues, include:
 - Error messages
 - Steps already tried
 
----
-
 ## 📚 Additional Resources
 
 - [[Installation Guide](https://claude.ai/chat/Installation-Guide)](Installation-Guide)
@@ -827,7 +757,5 @@ When reporting issues, include:
 
 **Last Updated:** October 2024  
 **Applies to:** v0.4.0-beta and later
-
----
 
 **Remember:** Always export before updating! 💾
