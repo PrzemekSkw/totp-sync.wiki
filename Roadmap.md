@@ -291,17 +291,16 @@ OCRA: Challenge-response
 
 | Version | Status | Release Date | Highlights |
 |---------|--------|--------------|------------|
-| v0.1.0-alpha | ✅ Released | Oct 2025 | Initial release, basic TOTP |
-| v0.2.0-beta | ✅ Released | Oct 2025 | Fix 2FA, stability |
-| v0.3.0-beta | ✅ Released | Oct 2025 | Search & filtering |
-| v0.4.0 | 📅 Planned | Q2 2026 | Android app |
-| v0.5.0 | 📅 Planned | Q3 2026 | iOS app |
-| v0.6.0 | 📅 Planned | Q4 2026 | Features & UX |
-| v0.7.0 | 📅 Planned | Q1 2027 | Security enhancements |
-| v0.8.0 | 📅 Planned | Q2 2027 | API & integrations |
-| v0.9.0 | 📅 Planned | Q4 2026 | OAuth/OIDC login |
-| v0.9.5 | 📅 Planned | Q1 2027 | SSL & proxy support |
-| v1.0.0 | 📅 Planned | Q2 2027 | Steam/HOTP support |
+| v0.1.0-alpha | ✅ Released | Oct 2024 | Initial release, basic TOTP |
+| v0.2.0-beta | ✅ Released | Oct 2024 | Fix 2FA, stability |
+| v0.3.0-beta | ✅ Released | Oct 2024 | Search & filtering |
+| v0.4.0-beta | ✅ Released | Oct 2024 | Security upgrade, native crypto |
+| v0.5.0 | 📅 Planned | Q2 2026 | Android app |
+| v0.6.0 | 📅 Planned | Q3 2026 | iOS app |
+| v0.7.0 | 📅 Planned | Q4 2026 | Features & UX |
+| v0.8.0 | 📅 Planned | Q1 2027 | Security enhancements |
+| v0.9.0 | 📅 Planned | Q2 2027 | API & integrations |
+| v1.0.0 | 📅 Planned | Q2 2027 | Android ready (production) |
 | v1.1.0 | 📅 Planned | Q3 2027 | Multi-user & teams |
 
 ---
