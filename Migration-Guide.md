@@ -320,16 +320,12 @@ DATE=$(date +%Y%m%d)
 <li>Store in 3 different locations</li>
 </ul>
 <p><strong>4. Version Pinning</strong></p>
-<pre><code class="language-bash"># Stay on specific version
-git checkout v0.4.0-beta
-
-# Only update when ready
-git checkout main
-git pull
+<p>Stay on specific version until ready to update:</p>
+<pre><code class="language-bash">git checkout v0.4.0-beta
 </code></pre>
 <hr>
-<h2>🚨 Common Mistakes</h2>
-<p><strong>❌ Don't:</strong></p>
+<h2>🚨 Common Mistakes to Avoid</h2>
+<p><strong>Don't:</strong></p>
 <ul>
 <li>Update without exporting first</li>
 <li>Reuse old <code>ENCRYPTION_KEY</code></li>
@@ -337,7 +333,7 @@ git pull
 <li>Skip verification steps</li>
 <li>Use base64 for <code>ENCRYPTION_KEY</code> in v0.4.0</li>
 </ul>
-<p><strong>✅ Do:</strong></p>
+<p><strong>Do:</strong></p>
 <ul>
 <li>Export before every major update</li>
 <li>Test on backup first</li>
@@ -347,13 +343,13 @@ git pull
 </ul>
 <hr>
 <h2>📞 Need Help?</h2>
-<p><strong>Migration issues?</strong></p>
+<p>If you encounter migration issues:</p>
 <ul>
 <li><a href="https://github.com/PrzemekSkw/totp-sync/discussions">GitHub Discussions</a></li>
 <li><a href="https://github.com/PrzemekSkw/totp-sync/issues">Open an Issue</a></li>
-<li>Email: skweresp@gmail.com</li>
+<li>Email: totp.sync@gmail.com</li>
 </ul>
-<p><strong>Include:</strong></p>
+<p>When reporting issues, include:</p>
 <ul>
 <li>Source version (v0.3.0, v0.2.0, etc.)</li>
 <li>Target version (v0.4.0)</li>
@@ -778,27 +774,24 @@ DATE=$(date +%Y%m%d)
 - Store in 3 different locations
 
 **4. Version Pinning**
-```bash
-# Stay on specific version
-git checkout v0.4.0-beta
 
-# Only update when ready
-git checkout main
-git pull
+Stay on specific version until ready to update:
+```bash
+git checkout v0.4.0-beta
 ```
 
 ---
 
-## 🚨 Common Mistakes
+## 🚨 Common Mistakes to Avoid
 
-**❌ Don't:**
+**Don't:**
 - Update without exporting first
 - Reuse old `ENCRYPTION_KEY`
 - Delete backups immediately
 - Skip verification steps
 - Use base64 for `ENCRYPTION_KEY` in v0.4.0
 
-**✅ Do:**
+**Do:**
 - Export before every major update
 - Test on backup first
 - Keep backups for 30 days
@@ -809,12 +802,12 @@ git pull
 
 ## 📞 Need Help?
 
-**Migration issues?**
+If you encounter migration issues:
 - [[GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)](https://github.com/PrzemekSkw/totp-sync/discussions)
 - [[Open an Issue](https://github.com/PrzemekSkw/totp-sync/issues)](https://github.com/PrzemekSkw/totp-sync/issues)
 - Email: totp.sync@gmail.com
 
-**Include:**
+When reporting issues, include:
 - Source version (v0.3.0, v0.2.0, etc.)
 - Target version (v0.4.0)
 - Error messages
