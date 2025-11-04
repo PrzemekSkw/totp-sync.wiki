@@ -635,7 +635,7 @@ If you encounter migration issues:
 
 - 💬 [GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)
 - 🐛 [Open an Issue](https://github.com/PrzemekSkw/totp-sync/issues)
-- 📧 Email: skweresp@gmail.com
+- 📧 Email: totp.sync@gmail.com
 
 When reporting issues, include:
 
