@@ -1,8 +1,151 @@
 # Migration Guide
 
-Guide for migrating from older versions of TOTP Sync to v0.4.0 and later.
+Guide for migrating between versions of TOTP Sync.
 
-## ⚠️ Important Notice
+---
+
+## 📋 Migration Paths
+
+### v0.4.0 → v0.5.0 (Current)
+
+✅ **No data migration required!**
+
+v0.5.0 is fully backward compatible with v0.4.0. Simply update and restart.
+
+**What's new:**
+- WebAuthn/Passkey support (new feature, optional)
+- Registration control (`ALLOW_REGISTRATION`)
+- No encryption changes
+- No database schema breaking changes
+
+**Migration time:** 2-5 minutes  
+**Difficulty:** Easy  
+**Data loss risk:** None
+
+[Skip to v0.4.0 → v0.5.0 steps →](#migrating-from-v040-to-v050)
+
+---
+
+### v0.3.0 or older → v0.4.0+ (Breaking Changes)
+
+⚠️ **Data migration required!**
+
+Version v0.4.0 introduces breaking changes in encryption. You must export and re-import your data.
+
+**Migration time:** 5-10 minutes  
+**Difficulty:** Easy (if you follow steps)  
+**Data loss risk:** None (if you export first)
+
+[Skip to v0.3.0 → v0.4.0+ steps →](#migrating-from-v030-or-older-to-v040)
+
+---
+
+## Migrating from v0.4.0 to v0.5.0
+
+**Good news:** This is a simple update with no breaking changes!
+
+### Step 1: Backup (Recommended)
+
+Always backup before updates:
+
+```bash
+# Backup .env file
+cp .env .env.backup
+
+# Backup database (PostgreSQL)
+docker exec totp-sync-db pg_dump -U totp_user totp_sync > backup-pre-v0.5.0.sql
+
+# Or backup SQLite
+docker cp totp-sync-backend:/data/totp-sync.db backup-pre-v0.5.0.db
+```
+
+### Step 2: Update Application
+
+```bash
+cd ~/totp-sync
+
+# Pull latest code
+git pull origin main
+
+# Stop containers
+docker compose down
+
+# Rebuild and start
+docker compose up -d --build
+```
+
+### Step 3: Verify Update
+
+```bash
+# Check logs
+docker compose logs backend | tail -20
+```
+
+You should see:
+```
+✅ Database connected
+✅ Database tables initialized (webauthn_credentials added)
+🚀 TOTP Sync Backend running on port 3000
+```
+
+### Step 4: Optional - Configure WebAuthn
+
+If you want passwordless login, add to `.env`:
+
+```env
+# WebAuthn Configuration (new in v0.5.0)
+RP_NAME="TOTP Sync"
+RP_ID="yourdomain.com"              # or "localhost" for testing
+ORIGIN="https://yourdomain.com"     # or "http://localhost:5173"
+
+# Registration Control (new in v0.5.0)
+ALLOW_REGISTRATION=true             # or false to disable signups
+```
+
+Restart backend:
+```bash
+docker compose restart backend
+```
+
+**Note:** WebAuthn requires HTTPS in production!
+
+### Step 5: Test WebAuthn (Optional)
+
+If you configured WebAuthn:
+
+1. Login with email + password
+2. Go to Settings → Security Keys
+3. Click "Add Key"
+4. Follow prompts (Touch ID, YubiKey, etc.)
+5. Try "Sign in with Security Key"
+
+### Step 6: Cleanup
+
+After verifying everything works:
+
+```bash
+# Remove old backups (after 1-2 weeks)
+rm .env.backup
+rm backup-pre-v0.5.0.*
+```
+
+### ✅ That's it!
+
+Your existing:
+- ✅ Passwords work
+- ✅ 2FA works
+- ✅ TOTP entries work
+- ✅ All data preserved
+
+New features:
+- ✨ WebAuthn/Passkeys available
+- ✨ Registration control available
+
+---
+
+## Migrating from v0.3.0 or older to v0.4.0+
+
+### ⚠️ Important Notice
 
 Version v0.4.0 introduces breaking changes in encryption. TOTP secrets encrypted with v0.3.0 or older cannot be decrypted in v0.4.0+ due to:
 
@@ -10,19 +153,11 @@ Version v0.4.0 introduces breaking changes in encryption. TOTP secrets encrypted
 - Change from AES-256-CBC to AES-256-GCM
 - Different encryption format (added IV and authentication tags)
 
-You must export and re-import your data to complete the migration.
+**You must export and re-import your data to complete the migration.**
 
-## 🔄 Migration Path
+### 📋 Migration Steps
 
-Migrating from v0.3.0 or older to v0.4.0+
-
-- Time required: 5-10 minutes
-- Difficulty: Easy
-- Data loss risk: None (if you follow steps)
-
-## 📋 Migration Steps
-
-### Step 1: Export Your Data (Old Version)
+#### Step 1: Export Your Data (Old Version)
 
 Before updating, export all your TOTP entries:
 
@@ -36,7 +171,7 @@ Alternative: Use URI format if you prefer. This format is compatible with other 
 
 Example filename: `totp-export-2024-10-29.json`
 
-### Step 2: Backup Your Environment
+#### Step 2: Backup Your Environment
 
 Backup your configuration before updating:
 
@@ -47,24 +182,24 @@ cp .env .env.backup
 # Backup database (if using PostgreSQL)
 docker exec totp-sync-db pg_dump -U totp_user totp_sync > backup-pre-v0.4.0.sql
 
-# Or backup SQLite file
+# Or backup SQLite file (if using SQLite)
 docker cp totp-sync-backend:/data/totp-sync.db backup-pre-v0.4.0.db
 ```
 
 Store these backups in a safe location.
 
-### Step 3: Update Application
+#### Step 3: Update Application
 
 Pull the latest version and rebuild:
 
 ```bash
-cd ~/projekt/totp-sync
+cd ~/totp-sync
 
 # Pull latest code
 git pull origin main
 
-# Check you're on v0.4.0
-git log --oneline -1
+# Check current version
+git describe --tags
 
 # Stop containers
 docker compose down
@@ -79,9 +214,9 @@ docker compose build --no-cache
 docker compose up -d
 ```
 
-### Step 4: Generate New Secrets
+#### Step 4: Generate New Secrets
 
-v0.4.0 requires different secret generation:
+v0.4.0+ requires different secret generation:
 
 ```bash
 # Generate JWT Secret (same as before)
@@ -99,7 +234,7 @@ Important notes:
 - Must be exactly 32 characters (16 bytes in hex)
 - Old base64 keys will NOT work
 
-### Step 5: Update .env File
+#### Step 5: Update .env File
 
 Edit your `.env` file:
 
@@ -114,19 +249,31 @@ Required changes:
 JWT_SECRET=your_new_jwt_secret_from_step4
 ENCRYPTION_KEY=your_new_encryption_key_from_step4
 
-# Optional: Choose database type (new in v0.4.0)
-DATABASE_TYPE=postgresql
+# Choose database type (new in v0.4.0)
+DATABASE_TYPE=postgresql  # or sqlite
 
-# For SQLite
-SQLITE_PATH=/data/totp-sync.db
-
-# For PostgreSQL
+# For PostgreSQL (default)
+POSTGRES_DB=totp_sync
+POSTGRES_USER=totp_user
+POSTGRES_PASSWORD=your_secure_password
 DATABASE_URL=postgresql://totp_user:your_password@postgres:5432/totp_sync
+
+# For SQLite (alternative)
+# DATABASE_TYPE=sqlite
+# SQLITE_PATH=/data/totp-sync.db
+
+# Optional: WebAuthn (new in v0.5.0)
+RP_NAME="TOTP Sync"
+RP_ID="localhost"
+ORIGIN="http://localhost:5173"
+
+# Optional: Registration control (new in v0.5.0)
+ALLOW_REGISTRATION=true
 ```
 
 Save and exit (Ctrl+X, Y, Enter).
 
-### Step 6: Restart Application
+#### Step 6: Restart Application
 
 ```bash
 # Restart to load new configuration
@@ -139,22 +286,22 @@ docker compose logs backend | tail -20
 You should see:
 
 ```
-✅ Database connected (SQLite or PostgreSQL)
+✅ Database connected (PostgreSQL or SQLite)
 ✅ Database tables initialized
 🚀 TOTP Sync Backend running on port 3000
 ```
 
-### Step 7: Register New Account
+#### Step 7: Register New Account
 
 You must create a new account because encryption changed:
 
 1. Open http://localhost:5173
-2. Click "Register"
+2. Click "Sign Up"
 3. Enter email and password
 4. Set up 2FA (if enabled)
 5. Save backup codes (important!)
 
-### Step 8: Import Your Data
+#### Step 8: Import Your Data
 
 Now import your exported entries:
 
@@ -162,13 +309,13 @@ Now import your exported entries:
 2. Go to Settings → Import
 3. Choose your export file from Step 1
 4. Select import mode:
-   - Merge: Add to existing entries (recommended for first import)
-   - Replace: Delete all and import
+   - **Merge:** Add to existing entries (recommended for first import)
+   - **Replace:** Delete all and import
 5. Click "Import"
 
 Wait for confirmation: `✅ Successfully imported X entries`
 
-### Step 9: Verify Everything Works
+#### Step 9: Verify Everything Works
 
 Test your TOTP codes:
 
@@ -183,7 +330,16 @@ Test 2FA login:
 2. Login with email, password, and 2FA code
 3. Verify you can access dashboard
 
-### Step 10: Cleanup (Optional)
+#### Step 10: Optional - Setup WebAuthn
+
+New in v0.5.0, you can add passwordless login:
+
+1. Go to Settings → Security Keys
+2. Click "Add Key"
+3. Follow prompts (Touch ID, YubiKey, etc.)
+4. Test "Sign in with Security Key"
+
+#### Step 11: Cleanup (Optional)
 
 After verifying everything works:
 
@@ -192,21 +348,22 @@ After verifying everything works:
 rm .env.backup
 rm backup-pre-v0.4.0.*
 
-# Remove export file (but keep encrypted backup)
-# First, encrypt it:
+# Encrypt export file for safekeeping
 gpg --symmetric --cipher-algo AES256 totp-export-2024-10-29.json
 
-# Then delete original unencrypted file
+# Delete original unencrypted file
 rm totp-export-2024-10-29.json
 ```
+
+---
 
 ## 🆘 Troubleshooting
 
 ### Problem: "ENCRYPTION_KEY must be exactly 32 characters"
 
-Cause: Wrong key format (base64 instead of hex)
+**Cause:** Wrong key format (base64 instead of hex)
 
-Solution:
+**Solution:**
 
 ```bash
 # Generate correct hex key (32 chars)
@@ -218,9 +375,9 @@ nano .env
 
 ### Problem: "Failed to decrypt secret"
 
-Cause: Trying to use old encrypted data with new encryption
+**Cause:** Trying to use old encrypted data with new encryption
 
-Solution:
+**Solution:**
 
 1. Export data from old version (Step 1)
 2. Delete old database: `docker compose down -v`
@@ -229,9 +386,9 @@ Solution:
 
 ### Problem: Import fails with "Invalid format"
 
-Cause: Corrupted export file or wrong format
+**Cause:** Corrupted export file or wrong format
 
-Solution:
+**Solution:**
 
 1. Check export file is valid JSON
 2. Try exporting again from old version
@@ -239,9 +396,9 @@ Solution:
 
 ### Problem: Can't login to old version to export
 
-Cause: Already updated to v0.4.0
+**Cause:** Already updated to v0.4.0+
 
-Solution:
+**Solution:**
 
 If you have database backup:
 
@@ -255,17 +412,39 @@ docker compose up -d
 
 2. Restore old database
 3. Export entries
-4. Update to v0.4.0 again
+4. Update to latest version again
 
-If no backup, data is lost (cannot decrypt with new code) and you must start fresh with v0.4.0.
+If no backup, data is lost and you must start fresh.
 
-Prevention: Always export before major updates.
+**Prevention:** Always export before major updates.
+
+### Problem: WebAuthn not working (v0.5.0+)
+
+**Cause:** Missing HTTPS or incorrect configuration
+
+**Solution:**
+
+1. Check `.env` configuration:
+```bash
+grep -E "RP_ID|ORIGIN" .env
+```
+
+2. Verify HTTPS in production:
+   - WebAuthn requires HTTPS (except localhost)
+   - Check reverse proxy SSL configuration
+
+3. Clear browser data and retry
+
+4. Check logs:
+```bash
+docker compose logs backend | grep -i webauthn
+```
 
 ### Problem: 2FA codes don't match authenticator app
 
-Cause: Time synchronization issue
+**Cause:** Time synchronization issue
 
-Solution:
+**Solution:**
 
 ```bash
 # Check container time
@@ -278,9 +457,11 @@ date
 sudo ntpdate -s time.nist.gov
 ```
 
+---
+
 ## 🔄 Database Migration
 
-New in v0.4.0: You can switch between databases.
+You can switch between databases at any time.
 
 ### PostgreSQL → SQLite
 
@@ -312,7 +493,9 @@ docker compose up -d
 # 4. Re-import entries
 ```
 
-Note: No automatic migration - always export/import.
+**Note:** No automatic migration between databases - always export/import.
+
+---
 
 ## ✅ Post-Migration Checklist
 
@@ -326,19 +509,26 @@ After successful migration, verify:
 - [ ] Search and filtering work
 - [ ] Dark mode toggle works
 - [ ] Settings can be changed
+- [ ] WebAuthn works (if configured)
 - [ ] Old version stopped/removed
 - [ ] Backups stored safely
 
+---
+
 ## 📊 Version Comparison
 
-| Feature | v0.3.0 | v0.4.0 |
-|---------|--------|--------|
-| Encryption | CryptoJS AES-256-CBC | Native crypto AES-256-GCM |
-| Database | PostgreSQL only | PostgreSQL or SQLite |
-| Node.js | 18 | 20 |
-| Security audit | Some vulnerabilities | Zero vulnerabilities |
-| Encryption key | Any format | Hex format (32 chars) |
-| Data migration | N/A | Export/import required |
+| Feature | v0.3.0 | v0.4.0 | v0.5.0 |
+|---------|--------|--------|--------|
+| Encryption | CryptoJS AES-256-CBC | Native crypto AES-256-GCM | Same as v0.4.0 |
+| Database | PostgreSQL only | PostgreSQL or SQLite | Same as v0.4.0 |
+| Node.js | 18 | 20 | 20 |
+| Security audit | Some vulnerabilities | Zero vulnerabilities | Zero vulnerabilities |
+| Encryption key | Any format | Hex format (32 chars) | Same as v0.4.0 |
+| WebAuthn | ❌ | ❌ | ✅ |
+| Registration control | ❌ | ❌ | ✅ |
+| Data migration | N/A | Export/import required | None required |
+
+---
 
 ## 🎯 Best Practices
 
@@ -348,9 +538,27 @@ Create a weekly export routine:
 
 ```bash
 #!/bin/bash
+# backup-totp.sh
 DATE=$(date +%Y%m%d)
+BACKUP_DIR="$HOME/backups/totp"
+mkdir -p "$BACKUP_DIR"
+
 # Login and export manually from web UI
-# Save to: ~/backups/totp-export-$DATE.json
+# Save to: $BACKUP_DIR/totp-export-$DATE.json
+
+# Encrypt
+gpg --symmetric --cipher-algo AES256 "$BACKUP_DIR/totp-export-$DATE.json"
+rm "$BACKUP_DIR/totp-export-$DATE.json"
+
+# Keep last 30 days
+find "$BACKUP_DIR" -name "totp-export-*.json.gpg" -mtime +30 -delete
+```
+
+Make executable and add to cron:
+```bash
+chmod +x backup-totp.sh
+crontab -e
+# Add: 0 2 * * 0 /path/to/backup-totp.sh
 ```
 
 ### Test Imports
@@ -364,68 +572,93 @@ DATE=$(date +%Y%m%d)
 - Export file (encrypted)
 - Database backup
 - `.env` file backup
-- Store in 3 different locations
+- Store in 3 different locations (local, cloud, USB)
 
 ### Version Pinning
 
 Stay on specific version until ready to update:
 
 ```bash
-git checkout v0.4.0-beta
+# Pin to specific version
+git checkout v0.5.0-beta
+
+# Check current version
+git describe --tags
 ```
+
+### Before Every Update
+
+```bash
+# 1. Export data from web UI
+# 2. Backup environment
+cp .env .env.backup
+
+# 3. Backup database
+docker exec totp-sync-db pg_dump -U totp_user totp_sync > backup-$(date +%Y%m%d).sql
+
+# 4. Update
+git pull
+docker compose up -d --build
+
+# 5. Verify everything works
+docker compose logs -f
+```
+
+---
 
 ## 🚨 Common Mistakes to Avoid
 
-Things to avoid:
+❌ **Things to avoid:**
 
 - Updating without exporting first
-- Reusing old `ENCRYPTION_KEY`
-- Deleting backups immediately
+- Reusing old `ENCRYPTION_KEY` from v0.3.0
+- Deleting backups immediately after migration
 - Skipping verification steps
-- Using base64 for `ENCRYPTION_KEY` in v0.4.0
+- Using base64 for `ENCRYPTION_KEY` in v0.4.0+
+- Forgetting to configure HTTPS for WebAuthn in production
 
-Things to do:
+✅ **Things to do:**
 
 - Export before every major update
-- Test on backup first
-- Keep backups for 30 days
+- Test on backup first if possible
+- Keep backups for 30 days minimum
 - Verify imports completely
-- Use hex format for `ENCRYPTION_KEY`
+- Use hex format for `ENCRYPTION_KEY` (v0.4.0+)
+- Configure HTTPS for production WebAuthn
+- Register multiple WebAuthn authenticators
+
+---
 
 ## 📞 Need Help?
 
 If you encounter migration issues:
 
-- [GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)
-- [Open an Issue](https://github.com/PrzemekSkw/totp-sync/issues)
-- Email: totp.sync@gmail.com
+- 💬 [GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)
+- 🐛 [Open an Issue](https://github.com/PrzemekSkw/totp-sync/issues)
+- 📧 Email: skweresp@gmail.com
 
 When reporting issues, include:
 
-- Source version (v0.3.0, v0.2.0, etc.)
-- Target version (v0.4.0)
-- Error messages
+- Source version (e.g., v0.3.0, v0.4.0)
+- Target version (e.g., v0.5.0)
+- Error messages from logs
 - Steps already tried
+- Export file format used
+
+---
 
 ## 📚 Additional Resources
 
-- [Installation Guide](Installation-Guide)
-- [Configuration](Configuration)
-- [Security](Security)
+- [Installation Guide](INSTALLATION.md)
+- [Configuration Guide](CONFIGURATION.md)
+- [Security Policy](SECURITY.md)
 - [Troubleshooting](Troubleshooting)
 - [Changelog](https://github.com/PrzemekSkw/totp-sync#-changelog)
 
 ---
 
-**Last Updated:** October 2024  
-**Applies to:** v0.4.0-beta and later
+**Last Updated:** November 2024  
+**Current Version:** v0.5.0-beta  
+**Applies to:** All versions
 
 **Remember:** Always export before updating! 💾
-
-
-
-
-
-
-
-
