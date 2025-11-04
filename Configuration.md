@@ -26,7 +26,7 @@ DATABASE_URL | Full PostgreSQL connection string | - | If using PostgreSQL
 <pre><code class="language-bash"># JWT Secret (32+ characters)
 openssl rand -base64 32
 
-Encryption Key (exactly 32 hex characters)
+# Encryption Key (exactly 32 hex characters)
 openssl rand -hex 16
 
 # Database Password (24+ characters)
