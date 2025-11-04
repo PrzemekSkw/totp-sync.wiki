@@ -20,15 +20,29 @@ TOTP Sync takes security seriously. This document outlines our security measures
 
 **Authentication:**
 - ✅ Email + password login
-- ✅ 2FA support
+- ✅ WebAuthn/Passkey support (v0.5.0+)
+- ✅ 2FA support (TOTP)
+- ✅ Security key authentication (YubiKey, FIDO2)
+- ✅ Biometric authentication (Touch ID, Face ID, Windows Hello)
+- ✅ Cross-device authentication
 - ✅ JWT token-based sessions
 - ✅ Secure password requirements (min. 8 chars)
 
 **Network Security:**
 - ✅ HTTPS ready (via reverse proxy)
+- ✅ HTTPS required for WebAuthn (except localhost)
 - ✅ Security headers (helmet.js)
 - ✅ Rate limiting
 - ✅ CORS protection
+- ✅ .well-known/webauthn support
+
+**What Changed in v0.5.0:**
+- ✅ WebAuthn/FIDO2 standard implementation
+- ✅ Passwordless authentication
+- ✅ Hardware security key support
+- ✅ Platform authenticator support
+- ✅ Cross-device authentication with QR codes
+- ✅ Multiple authenticator management
 
 **What Changed in v0.4.0:**
 - ✅ Removed CryptoJS dependency (security improvement)
@@ -86,10 +100,10 @@ TOTP Sync takes security seriously. This document outlines our security measures
 **Migration from v0.3.0:**
 If upgrading from older versions, you must:
 1. Export your entries using the old version
-2. Update to v0.4.0
+2. Update to v0.4.0+
 3. Re-import your entries (they will be re-encrypted with new method)
 
-See [[Migration Guide](https://claude.ai/chat/Migration-Guide)](Migration-Guide) for detailed instructions.
+See [[[Migration Guide](https://claude.ai/chat/Migration-Guide)](Migration-Guide)] for detailed instructions.
 
 ---
 
@@ -118,6 +132,87 @@ See [[Migration Guide](https://claude.ai/chat/Migration-Guide)](Migration-Guide)
 
 ---
 
+### WebAuthn Security (v0.5.0+)
+
+**Standard:** FIDO2/WebAuthn
+
+**What is WebAuthn:**
+- W3C standard for passwordless authentication
+- Public-key cryptography (asymmetric encryption)
+- Private key never leaves the device
+- Phishing-resistant authentication
+- Replay attack protection
+
+**Security Model:**
+```
+Registration:
+1. Server generates challenge
+2. Client creates key pair (public/private)
+3. Private key stored in authenticator (hardware/platform)
+4. Public key sent to server
+5. Server verifies and stores public key
+
+Authentication:
+1. Server generates challenge
+2. Client signs challenge with private key
+3. Server verifies signature with stored public key
+4. No password involved!
+```
+
+**Authenticator Types:**
+
+**Platform Authenticators (built-in):**
+- Touch ID (Mac/iOS)
+- Face ID (iOS)
+- Windows Hello (Windows)
+- Android biometrics
+- Stored in device's Secure Enclave/TPM
+
+**Roaming Authenticators (external):**
+- YubiKey (USB/NFC)
+- Google Titan Key
+- Feitian Keys
+- Any FIDO2-compatible device
+
+**Security Benefits:**
+- ✅ **Phishing-resistant** - Domain-bound credentials
+- ✅ **No shared secrets** - Public-key cryptography
+- ✅ **Hardware-backed** - Keys stored in secure hardware
+- ✅ **Replay protection** - Challenge-response mechanism
+- ✅ **Privacy-preserving** - No tracking across sites
+- ✅ **MFA built-in** - "Something you have" + biometrics
+
+**Implementation Details:**
+- **Library:** `@simplewebauthn/server` (server), `@simplewebauthn/browser` (client)
+- **Algorithm:** ES256 (ECDSA with P-256 and SHA-256)
+- **Attestation:** None (privacy-preserving)
+- **User Verification:** Preferred (biometrics when available)
+- **Resident Key:** Required (for cross-device/passwordless)
+
+**Data Stored:**
+```
+webauthn_credentials table:
+- credential_id (base64url, unique identifier)
+- public_key (base64, for signature verification)
+- counter (integer, replay protection)
+- transports (array, connection methods)
+- name (string, user-friendly label)
+```
+
+**HTTPS Requirement:**
+- ✅ Required in production (security requirement)
+- ✅ Localhost allowed for testing (HTTP OK)
+- ✅ Prevents man-in-the-middle attacks
+- ✅ Ensures credential privacy
+
+**Domain Binding:**
+- Credentials are bound to `RP_ID` (Relying Party ID)
+- Must match the domain where app is hosted
+- Prevents credential theft across domains
+- `.well-known/webauthn` file verifies domain ownership
+
+---
+
 ### JWT Tokens
 
 **Algorithm:** HS256 (HMAC-SHA256)
@@ -142,17 +237,22 @@ See [[Migration Guide](https://claude.ai/chat/Migration-Guide)](Migration-Guide)
 
 ## 🚨 Known Vulnerabilities
 
-**MEDIUM SEVERITY:**
-- 🟡 **No Session Timeout** - JWT tokens don't auto-expire
-  - **Impact:** Stolen tokens remain valid 24 hours
-  - **Mitigation:** Logout when done, short token expiry
+**LOW SEVERITY:**
+- 🟢 **No Session Timeout** - JWT tokens don't auto-expire after inactivity
+  - **Impact:** Stolen tokens remain valid until expiration
+  - **Mitigation:** Logout when done, enable WebAuthn
   - **Status:** Planned for v0.7.0
 
-**LOW SEVERITY:**
-- 🟢 **No Rate Limiting on Login** - Brute force possible
-  - **Impact:** Account compromise if weak password
-  - **Mitigation:** Use strong passwords, enable 2FA
+- 🟢 **Limited Rate Limiting** - Some endpoints lack rate limiting
+  - **Impact:** Potential brute force attacks
+  - **Mitigation:** Use strong passwords, enable 2FA/WebAuthn
   - **Status:** Planned for v0.7.0
+
+**Mitigated by WebAuthn (v0.5.0+):**
+- ✅ **Phishing attacks** - WebAuthn is phishing-resistant
+- ✅ **Password reuse** - No passwords needed with passkeys
+- ✅ **Credential stuffing** - Public-key cryptography prevents this
+- ✅ **Weak passwords** - Hardware-backed authentication
 
 ---
 
@@ -160,7 +260,7 @@ See [[Migration Guide](https://claude.ai/chat/Migration-Guide)](Migration-Guide)
 
 ### For Users
 
-**1. Strong Passwords**
+**1. Strong Passwords (if not using WebAuthn)**
 ```bash
 # Generate secure password
 openssl rand -base64 24
@@ -172,7 +272,21 @@ Minimum requirements:
 - ✅ No common words or patterns
 - ✅ Unique to this application
 
-**2. Secure Environment Variables**
+**2. Enable WebAuthn/Passkeys (v0.5.0+)**
+
+**Best practice: Register multiple authenticators**
+```
+Primary: YubiKey (most secure, offline)
+Backup: Touch ID / Windows Hello (convenient)
+Backup: Android phone (cross-device)
+```
+
+**Why multiple authenticators:**
+- ✅ Don't lose access if one device is lost
+- ✅ Convenience (use phone when laptop unavailable)
+- ✅ Security levels (hardware key for sensitive operations)
+
+**3. Secure Environment Variables**
 ```bash
 # Never commit .env to git
 echo ".env" >> .gitignore
@@ -185,27 +299,59 @@ cp .env .env.backup
 # Store on encrypted USB drive
 ```
 
-**3. HTTPS in Production**
+**4. HTTPS in Production (REQUIRED for WebAuthn)**
 
-Never expose without HTTPS:
+WebAuthn will NOT work without HTTPS (except localhost):
 ```nginx
 # Redirect HTTP to HTTPS
 server {
     listen 80;
     return 301 https://$host$request_uri;
 }
+
+# HTTPS configuration
+server {
+    listen 443 ssl http2;
+    server_name totp.yourdomain.com;
+    
+    ssl_certificate /path/to/cert.pem;
+    ssl_certificate_key /path/to/key.pem;
+    
+    # Security headers
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+}
 ```
 
-**4. Firewall Configuration**
+**5. Configure .well-known/webauthn**
+
+For WebAuthn to work properly:
+```nginx
+location /.well-known/webauthn {
+    default_type application/json;
+    add_header Content-Type application/json;
+    add_header Access-Control-Allow-Origin *;
+}
+```
+
+File content (`/web/public/.well-known/webauthn`):
+```json
+{
+  "origins": ["https://totp.yourdomain.com"]
+}
+```
+
+**6. Firewall Configuration**
 ```bash
 # Allow only necessary ports
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
-sudo ufw allow 443/tcp  # HTTPS only
+sudo ufw allow 443/tcp  # HTTPS only (WebAuthn requires this)
 sudo ufw enable
 ```
 
-**5. Regular Backups**
+**7. Regular Backups**
 
 **For PostgreSQL:**
 ```bash
@@ -225,18 +371,40 @@ docker cp totp-sync-backend:/data/totp-sync.db backup-$DATE.db
 gpg --symmetric --cipher-algo AES256 backup-$DATE.db
 ```
 
-**6. Monitor Access Logs**
+**8. Monitor Access Logs**
 ```bash
 # Check for suspicious activity
 docker compose logs web | grep -E "40[13]|50[0-9]"
 docker compose logs backend | grep -i "error\|fail"
+docker compose logs backend | grep "WebAuthn" # Monitor passkey usage
 ```
 
 ---
 
 ### For Administrators
 
-**1. Network Isolation**
+**1. WebAuthn Configuration (v0.5.0+)**
+
+**Correct configuration is critical for security:**
+```env
+# .env configuration
+RP_NAME="TOTP Sync"                    # Your app name
+RP_ID="totp.yourdomain.com"            # Your domain (no protocol/port)
+ORIGIN="https://totp.yourdomain.com"   # Full URL with protocol
+
+# WRONG examples:
+# RP_ID="https://totp.yourdomain.com"  # ❌ Don't include protocol
+# RP_ID="totp.yourdomain.com:443"       # ❌ Don't include port
+# ORIGIN="totp.yourdomain.com"          # ❌ Must include https://
+```
+
+**Testing locally:**
+```env
+RP_ID="localhost"
+ORIGIN="http://localhost:5173"  # HTTP allowed for localhost only
+```
+
+**2. Network Isolation**
 ```yaml
 # docker-compose.yml
 networks:
@@ -251,7 +419,7 @@ services:
       - backend  # Database not exposed
 ```
 
-**2. Secret Rotation**
+**3. Secret Rotation**
 
 Rotate secrets periodically:
 ```bash
@@ -274,7 +442,7 @@ To rotate `ENCRYPTION_KEY`:
 4. Restart application
 5. Re-import entries (will be encrypted with new key)
 
-**3. Audit Logging**
+**4. Audit Logging**
 
 Enable detailed logs:
 ```env
@@ -283,7 +451,16 @@ LOG_LEVEL=info
 AUDIT_LOG=true
 ```
 
-**4. Security Headers**
+Monitor WebAuthn usage:
+```bash
+# Track passkey registrations
+docker compose logs backend | grep "register-verify"
+
+# Track passkey authentications
+docker compose logs backend | grep "login-verify"
+```
+
+**5. Security Headers**
 
 Already enabled via helmet.js:
 - `X-Frame-Options: SAMEORIGIN`
@@ -292,7 +469,7 @@ Already enabled via helmet.js:
 - `Strict-Transport-Security` (when HTTPS)
 - `Content-Security-Policy`
 
-**5. Database Security**
+**6. Database Security**
 
 **PostgreSQL:**
 ```bash
@@ -314,6 +491,24 @@ chmod 600 /path/to/totp-sync.db
 cp totp-sync.db totp-sync.db.backup
 ```
 
+**7. Registration Control (v0.5.0+)**
+
+Disable public registration after initial setup:
+```env
+ALLOW_REGISTRATION=false
+```
+
+**When to disable:**
+- ✅ After all authorized users registered
+- ✅ Single-user or family deployments
+- ✅ Prevent unauthorized signups
+- ✅ Reduce attack surface
+
+**When to enable:**
+- ✅ Multi-user environments
+- ✅ Team/organization deployments
+- ✅ Public instances (with proper security)
+
 ---
 
 ## 🐛 Reporting Vulnerabilities
@@ -330,6 +525,7 @@ cp totp-sync.db totp-sync.db.backup
      - Vulnerability description
      - Steps to reproduce
      - Impact assessment
+     - Proof of concept (if applicable)
      - Suggested fix (optional)
      - Your preferred contact method
 
@@ -343,6 +539,12 @@ cp totp-sync.db totp-sync.db.backup
    - Credit given to reporter (if desired)
    - Public disclosure after fix released
    - Security advisory published on GitHub
+
+**Severity Levels:**
+- **Critical:** Remote code execution, data breach
+- **High:** Authentication bypass, privilege escalation
+- **Medium:** Information disclosure, denial of service
+- **Low:** Configuration issues, minor information leaks
 
 ---
 
@@ -374,25 +576,33 @@ Currently no bug bounty program.
 - [ ] Generate unique `JWT_SECRET`
 - [ ] Generate unique `ENCRYPTION_KEY`
 - [ ] Backup `.env` securely
-- [ ] Enable HTTPS
-- [ ] Configure firewall
+- [ ] Enable HTTPS (required for WebAuthn)
+- [ ] Configure WebAuthn (`RP_ID`, `ORIGIN`)
+- [ ] Create `.well-known/webauthn` file
+- [ ] Configure firewall (allow 443/tcp only)
 - [ ] Enable 2FA for admin accounts
+- [ ] Register multiple authenticators (YubiKey + biometrics)
 - [ ] Set up monitoring
 - [ ] Configure automated backups
 - [ ] Review security headers
 - [ ] Test disaster recovery
+- [ ] Consider disabling registration (`ALLOW_REGISTRATION=false`)
 
 ### Regular Maintenance
 
 - [ ] Weekly: Check logs for anomalies
 - [ ] Weekly: Verify backups are working
+- [ ] Weekly: Monitor WebAuthn usage
 - [ ] Monthly: Update Docker images
 - [ ] Monthly: Backup verification (test restore)
+- [ ] Monthly: Review registered authenticators
 - [ ] Quarterly: Security audit
 - [ ] Quarterly: Rotate JWT secret
 - [ ] Quarterly: Review user access
+- [ ] Quarterly: Test WebAuthn on different devices
 - [ ] Yearly: Full security assessment
 - [ ] Yearly: Review access controls
+- [ ] Yearly: Update SSL certificates
 
 ---
 
@@ -434,15 +644,26 @@ When security issues are fixed:
 
 ## 🛠️ Planned Security Improvements
 
-See [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap) for timeline:
+See [[[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap)] for timeline:
 
-**v0.7.0 - Security Enhancements:**
+**v0.6.0 - Security Hardening:**
+- Enhanced rate limiting per endpoint
+- Failed login attempt monitoring
+- Account lockout policies
+- IP-based access controls
+
+**v0.7.0 - Session Management:**
 - Session management and auto-logout
-- IP whitelisting
+- JWT refresh tokens
 - Comprehensive audit logging
-- Advanced rate limiting
 - Failed login notifications
-- Account lockout after failed attempts
+- Device fingerprinting
+
+**v0.8.0 - Advanced WebAuthn:**
+- Conditional UI (passkey autofill)
+- Backup state sync for authenticators
+- WebAuthn attestation verification
+- Authenticator metadata service
 
 **v0.9.0 - OAuth/OIDC:**
 - Reduces password exposure
@@ -453,7 +674,7 @@ See [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap) for timeline:
 **v1.0.0 - Enterprise Security:**
 - SAML 2.0 support
 - LDAP integration
-- Hardware key support (YubiKey, FIDO2)
+- Advanced hardware key features
 - Compliance certifications (SOC 2, ISO 27001)
 - Security Information and Event Management (SIEM) integration
 
@@ -466,6 +687,13 @@ See [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap) for timeline:
 - [[Docker Security Best Practices](https://docs.docker.com/engine/security/)](https://docs.docker.com/engine/security/)
 - [[Node.js Security Checklist](https://nodejs.org/en/docs/guides/security/)](https://nodejs.org/en/docs/guides/security/)
 - [[NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)](https://www.nist.gov/cyberframework)
+- [[FIDO Alliance Security Reference](https://fidoalliance.org/specifications/)](https://fidoalliance.org/specifications/)
+
+**WebAuthn Resources:**
+- [[WebAuthn Specification (W3C)](https://www.w3.org/TR/webauthn-2/)](https://www.w3.org/TR/webauthn-2/)
+- [[WebAuthn Guide](https://webauthn.guide/)](https://webauthn.guide/)
+- [[FIDO2 Overview](https://fidoalliance.org/fido2/)](https://fidoalliance.org/fido2/)
+- [[SimpleWebAuthn Documentation](https://simplewebauthn.dev/)](https://simplewebauthn.dev/)
 
 **Encryption Standards:**
 - [[AES-256-GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode)](https://en.wikipedia.org/wiki/Galois/Counter_Mode)
@@ -483,6 +711,7 @@ See [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap) for timeline:
 - [[npm audit](https://docs.npmjs.com/cli/v8/commands/npm-audit)](https://docs.npmjs.com/cli/v8/commands/npm-audit) - Dependency vulnerability scanning
 - [[Snyk](https://snyk.io/)](https://snyk.io/) - Advanced security scanning
 - [[OWASP ZAP](https://www.zaproxy.org/)](https://www.zaproxy.org/) - Web application security testing
+- [[Burp Suite](https://portswigger.net/burp)](https://portswigger.net/burp) - Web vulnerability scanner
 
 ---
 
@@ -508,14 +737,14 @@ Thank you for helping keep TOTP Sync secure! 🙏
 
 ---
 
-**Last Updated:** October 2024  
-**Current Version:** v0.4.0-beta  
-**Security Contact:** totp.sync@gmail.com
+**Last Updated:** November 2024  
+**Current Version:** v0.5.0-beta  
+**Security Contact:** skweresp@gmail.com
 
 ---
 
 ## 📞 Contact
 
-**For security issues:** totp.sync@gmail.com  
+**For security issues:** skweresp@gmail.com  
 **For general questions:** [[GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)](https://github.com/PrzemekSkw/totp-sync/discussions)  
 **For bug reports:** [[GitHub Issues](https://github.com/PrzemekSkw/totp-sync/issues)](https://github.com/PrzemekSkw/totp-sync/issues)
