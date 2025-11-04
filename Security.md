@@ -739,12 +739,12 @@ Thank you for helping keep TOTP Sync secure! 🙏
 
 **Last Updated:** November 2024  
 **Current Version:** v0.5.0-beta  
-**Security Contact:** skweresp@gmail.com
+**Security Contact:** totp.sync@gmail.com
 
 ---
 
 ## 📞 Contact
 
-**For security issues:** skweresp@gmail.com  
+**For security issues:** totp.sync@gmail.com  
 **For general questions:** [[GitHub Discussions](https://github.com/PrzemekSkw/totp-sync/discussions)](https://github.com/PrzemekSkw/totp-sync/discussions)  
 **For bug reports:** [[GitHub Issues](https://github.com/PrzemekSkw/totp-sync/issues)](https://github.com/PrzemekSkw/totp-sync/issues)
