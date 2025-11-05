@@ -2,12 +2,25 @@
 
 Planned features and improvements for TOTP Sync.
 
-## ✅ v0.4.0-beta - CURRENT (October 2024)
-- ✅ **Security upgrade** - Removed CryptoJS dependency
-- ✅ **Native Node.js crypto** - AES-256-GCM encryption
-- ✅ **Database flexibility** - SQLite and PostgreSQL support
-- ✅ **Node.js 20** - Updated runtime
-- ✅ **Zero security vulnerabilities** - Clean audit
+## ✅ v0.5.0-beta - CURRENT (November 2024)
+- ✅ **WebAuthn/Passkey support** - Passwordless login with biometrics and security keys
+- ✅ **Cross-device authentication** - Scan QR code with phone to login from desktop
+- ✅ **Security key management** - Add/remove YubiKey, Touch ID, Windows Hello in Settings
+- ✅ **Registration control** - `ALLOW_REGISTRATION` environment variable
+- ✅ **Enhanced security** - FIDO2/WebAuthn standard support
+- ✅ **Platform authenticators** - Touch ID, Face ID, Windows Hello, Android biometrics
+- ✅ **Roaming authenticators** - YubiKey, Google Titan, USB security keys
+- ✅ **.well-known/webauthn** - Domain verification support
+- ✅ **Updated documentation** - WebAuthn setup guide and troubleshooting
+**Status: Released** 🎉
+
+## ✅ v0.4.0-beta - COMPLETED (October 2024)
+- ✅ **Security upgrade** - Migrated to Node.js native crypto module
+- ✅ **AES-256-GCM encryption** - Upgraded from AES-256-CBC with authentication
+- ✅ **SQLite support** - Choose between PostgreSQL and SQLite
+- ✅ **Node.js 20** - Updated runtime for better performance
+- ✅ **Zero vulnerabilities** - Clean npm security audit
+- ✅ **Breaking change** - Encryption system overhaul (migration required)
 **Status: Released** 🎉
 
 ## ✅ v0.3.0-beta - COMPLETED (October 2024)
@@ -27,7 +40,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 📱 Mobile (v0.5.0)
+## 📱 Mobile (v0.6.0)
 
 **Android Application:**
 
@@ -43,7 +56,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🍎 iOS Support (v0.6.0)
+## 🍎 iOS Support (v0.7.0)
 
 **iOS Application:**
 
@@ -58,7 +71,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## ✨ Features (v0.7.0)
+## ✨ Features (v0.8.0)
 
 **User-Requested Features:**
 
@@ -75,7 +88,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🔐 Security Enhancements (v0.8.0)
+## 🔐 Security Enhancements (v0.9.0)
 
 **Advanced Security:**
 
@@ -92,7 +105,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🌐 Integration & API (v0.9.0)
+## 🌐 Integration & API (v0.10.0)
 
 **Third-Party Integration:**
 
@@ -108,7 +121,7 @@ Planned features and improvements for TOTP Sync.
 
 ---
 
-## 🔑 Authentication Methods (v0.9.1)
+## 🔑 Authentication Methods (v0.11.0)
 
 **Alternative Login Options:**
 
@@ -119,7 +132,7 @@ Planned features and improvements for TOTP Sync.
   - [ ] Custom OIDC provider (PocketID, Authelia, Keycloak)
   - [ ] Account linking (multiple methods per user)
 - [ ] **SAML 2.0** - Enterprise SSO
-- [ ] **WebAuthn/Passkeys** - Passwordless login
+- [x] **WebAuthn/Passkeys** - Passwordless login ✅ (v0.5.0)
 - [ ] **Magic Links** - Email-based login
 
 **Configuration Example:**
@@ -139,11 +152,11 @@ OIDC_CLIENT_SECRET=your_secret
 OIDC_SCOPE=openid profile email
 ```
 
-**Target:** Q4 2026
+**Target:** Q3 2027
 
 ---
 
-## 🌐 Reverse Proxy & SSL (v0.9.2)
+## 🌐 Reverse Proxy & SSL (v0.12.0)
 
 **Production Deployment Support:**
 
@@ -178,7 +191,7 @@ OIDC_SCOPE=openid profile email
   - [ ] With Caddy
   - [ ] Standalone with SSL
 
-**Target:** Q1 2027
+**Target:** Q4 2027
 
 ---
 
@@ -212,7 +225,7 @@ OCRA: Challenge-response
 - HOTP URI format: `otpauth://hotp/...`
 - Custom algorithm definitions
 
-**Target:** Q2 2027
+**Target:** Q1 2028
 
 ---
 
@@ -228,7 +241,7 @@ OCRA: Challenge-response
 - [ ] **Group Policies** - Enforce security rules
 - [ ] **Usage Analytics** - Team usage statistics
 
-**Target:** Q3 2027
+**Target:** Q2 2028
 
 ---
 
@@ -267,7 +280,7 @@ OCRA: Challenge-response
 
 **Possible Features:**
 
-- Hardware key support (YubiKey, FIDO2)
+- [x] Hardware key support (YubiKey, FIDO2) ✅ (v0.5.0)
 - Self-destructing codes
 - Time-limited sharing
 - Emergency access
@@ -295,25 +308,29 @@ OCRA: Challenge-response
 | v0.2.0-beta | ✅ Released | Oct 2024 | Fix 2FA, stability |
 | v0.3.0-beta | ✅ Released | Oct 2024 | Search & filtering |
 | v0.4.0-beta | ✅ Released | Oct 2024 | Security upgrade, native crypto |
-| v0.5.0 | 📅 Planned | Q2 2026 | Android app |
-| v0.6.0 | 📅 Planned | Q3 2026 | iOS app |
-| v0.7.0 | 📅 Planned | Q4 2026 | Features & UX |
-| v0.8.0 | 📅 Planned | Q1 2027 | Security enhancements |
-| v0.9.0 | 📅 Planned | Q2 2027 | API & integrations |
-| v1.0.0 | 📅 Planned | Q2 2027 | Android ready (production) |
-| v1.1.0 | 📅 Planned | Q3 2027 | Multi-user & teams |
+| v0.5.0-beta | ✅ Released | Nov 2024 | WebAuthn/Passkeys, passwordless login |
+| v0.6.0 | 📅 Planned | Q2 2026 | Android app |
+| v0.7.0 | 📅 Planned | Q3 2026 | iOS app |
+| v0.8.0 | 📅 Planned | Q4 2026 | Features & UX |
+| v0.9.0 | 📅 Planned | Q1 2027 | Security enhancements |
+| v0.10.0 | 📅 Planned | Q2 2027 | API & integrations |
+| v0.11.0 | 📅 Planned | Q3 2027 | OAuth/OIDC authentication |
+| v0.12.0 | 📅 Planned | Q4 2027 | Reverse proxy & SSL |
+| v1.0.0 | 📅 Planned | Q1 2028 | Additional OTP types (production ready) |
+| v1.1.0 | 📅 Planned | Q2 2028 | Multi-user & teams |
 
 ---
 
 ## 🎯 Development Priorities
 
-**Current Focus (Oct 2025):**
+**Current Focus (Nov 2024):**
 
 1. ✅ Search functionality - COMPLETED!
 2. ✅ 2FA fixes - COMPLETED!
-3. Testing on Raspberry Pi
-4. Community feedback gathering
-5. Documentation improvements
+3. ✅ WebAuthn/Passkeys - COMPLETED!
+4. Testing and bug fixes
+5. Community feedback gathering
+6. Documentation improvements
 
 **Next Up (Q1-Q2 2026):**
 
@@ -393,4 +410,4 @@ Your support helps dedicate more time to development!
 
 ---
 
-**Last Updated:** October 2025
+**Last Updated:** November 2024
